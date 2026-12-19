@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PhoenixGrade eating simulation · 681 AI-written home recipes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="100 simulated home cooks, 10 eating styles, 1 year. 681 AI-written PhoenixGrade recipes checked against USDA data with Nutriterm, run on one RTX 4070 Ti.">
+<meta property="og:title" content="PhoenixGrade eating simulation">
+<meta property="og:description" content="681 AI-written home recipes for 10 eating styles, with USDA nutrition and AI-generated photos.">
+<meta property="og:image" content="https://phoenixnetwork.info/nutrisim/banner.jpg">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{--bg:#0b0d11;--card:#14161c;--line:#2c3a30;--text:#f0b7ca;--rose:#ffd0dc;--dim:#8bb0a4;--accent:#f23888;--green:#5aa15d;--sand:#d7be96}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+a{color:var(--accent)}
+.intro{max-width:1100px;margin:0 auto;padding:24px 20px 8px}
+.intro img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+.intro h1{color:var(--rose);font-size:26px;margin:20px 0 6px}
+.intro p{margin:6px 0;max-width:780px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;background:var(--card)}
+.links a:hover{border-color:var(--green)}
+.ai{color:var(--dim);font-size:13px}
+.ai b{color:var(--accent)}
+header{position:sticky;top:0;background:rgba(11,13,17,.96);border-bottom:1px solid var(--line);padding:12px 20px;z-index:2;backdrop-filter:blur(6px)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1400px;margin:0 auto}
+button,select,input{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--green)}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#count{color:var(--dim);margin-left:auto;font-size:13px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:18px 20px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card:hover,.card:target{border-color:var(--green)}
+.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;color:var(--green);margin-right:8px}
+.card h3{margin:6px 0 8px;font-size:16px;color:var(--rose)}
+.m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--dim)}.m b{color:var(--rose)}
+details{margin-top:8px}summary{color:var(--sand);cursor:pointer}
+ul,ol{margin:6px 0;padding-left:20px;font-size:13px}li{margin:2px 0}li small{color:var(--dim)}
+.more{display:block;margin:0 auto 40px;padding:8px 22px}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:10px 20px 40px}
+</style></head><body>
+
+<section class="intro">
+  <img src="banner.jpg" alt="PhoenixGrade eating simulation banner with six AI-generated photos of home-cooked meals" width="1280" height="420">
+  <h1>681 PhoenixGrade recipes</h1>
+  <p>PhoenixGrade means good, normal home cooking: the kind of food people actually make on a weeknight, not chef food. A local language model wrote these recipes for 10 eating styles, every ingredient was matched to a USDA food with <a href="https://github.com/Nutriterm/nutriterm">Nutriterm</a>, and 100 simulated people ate from them for a year.</p>
+  <p class="ai"><b>Everything here is AI-generated and not test-cooked ...yet.</b> Recipes by gemma4:12b, photos by FLUX.1-schnell, all on one RTX 4070 Ti. Nutrition is per serving, from USDA data.</p>
+  <div class="links">
+    <a href="https://github.com/daniel22782/nutrisim">Code, data and results on GitHub</a>
+    <a href="https://github.com/daniel22782/nutrisim#what-came-out">What the year-long simulation found</a>
+    <a href="../index.html">PhoenixNetwork home</a>
+  </div>
+</section>
+
+<header><div class="bar"><div id="styles"></div>
+<select id="slot" aria-label="Meal"><option value="">all meals</option><option>breakfast</option><option>lunch</option><option>dinner</option><option>snack</option></select>
+<input id="q" placeholder="search ingredients or names…" aria-label="Search">
+<span id="count"></span></div></header>
+
+<main id="grid"></main>
+<button class="more" id="more" hidden>Show more</button>
+<footer>Colours from <a href="https://github.com/OldJobobo/omarchy-sakura-mochi-theme">Sakura Mochi</a> by OldJobobo (MIT). Built by Daniel with Claude. FIRE BELOW - FLIGHT ABOVE.</footer>
+
+<script>
+const LABEL={mediterranean:'Mediterranean',american:'Everyday American',keto:'Keto',vegan:'Vegan',vegetarian:'Vegetarian',high_protein:'High-protein',paleo:'Paleo',dash:'DASH',carnivore:'Meat-heavy',if_16_8:'16:8 fasting'}
+const PAGE=48
+let data=[],style='',shown=PAGE
+const st=document.getElementById('styles')
+for(const [k,v] of [['','All'],...Object.entries(LABEL)]){const b=document.createElement('button');b.textContent=v;b.dataset.k=k;b.onclick=()=>{style=k;shown=PAGE;render()};st.append(b)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function card(r){const p=r.per_serving;return `<article class="card" id="${r.id}">
+<img class="ph" src="photos/${r.id}.jpg" loading="lazy" width="560" height="560" alt="AI-generated photo of ${esc(r.name)}">
+<span class="tag">${LABEL[r.style]}</span><span class="tag">${r.slot}</span><span class="tag">${r.minutes||'?'} min · serves ${r.servings}</span>
+<h3>${esc(r.name)}</h3>
+<div class="m"><span><b>${Math.round(p.calories)}</b> kcal</span><span>protein <b>${Math.round(p.protein)}</b>g</span><span>carbs <b>${Math.round(p.carbs)}</b>g</span><span>fat <b>${Math.round(p.fat)}</b>g</span><span>fibre <b>${Math.round(p.fiber)}</b>g</span><span>sodium <b>${Math.round(p.sodium)}</b>mg</span></div>
+<details><summary>ingredients &amp; method</summary><ul>${r.ingredients.map(g=>`<li>${esc(g.item)}, ${g.grams} g${g.food?`<br><small>USDA: ${esc(g.food)}</small>`:''}</li>`).join('')}</ul>
+<ol>${(r.method||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></article>`}
+function render(){
+  for(const b of st.children)b.classList.toggle('on',b.dataset.k===style)
+  const slot=document.getElementById('slot').value,q=document.getElementById('q').value.toLowerCase().trim()
+  const rows=data.filter(r=>(!style||r.style===style)&&(!slot||r.slot===slot)&&(!q||(r.name+' '+r.ingredients.map(g=>g.item).join(' ')).toLowerCase().includes(q)))
+  document.getElementById('count').textContent=`${rows.length} of ${data.length} recipes`
+  document.getElementById('grid').innerHTML=rows.slice(0,shown).map(card).join('')
+  document.getElementById('more').hidden=rows.length<=shown
+}
+document.getElementById('more').onclick=()=>{shown+=PAGE;render()}
+document.getElementById('slot').onchange=()=>{shown=PAGE;render()}
+document.getElementById('q').oninput=()=>{shown=PAGE;render()}
+fetch('recipes.json').then(r=>r.json()).then(d=>{
+  data=d
+  const h=location.hash.slice(1),i=d.findIndex(r=>r.id===h)
+  if(i>=0){data=[d[i],...d.filter((_,j)=>j!==i)]}
+  render()
+  if(i>=0)setTimeout(()=>document.getElementById(h)?.scrollIntoView(),50)
+})
+</script></body></html>
