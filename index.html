@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>PhoenixNetwork.info Homepage</title>
+  <title>Phoenix Network — Fire Below, Flight Above</title>
+  <meta name="description" content="PhoenixNetwork: a home network of named machines run like a small data center, and the projects built on it, including a year-long eating simulation with 681 AI-written recipes made on one consumer GPU." />
+  <meta property="og:title" content="Phoenix Network" />
+  <meta property="og:description" content="Named machines, self-hosted infrastructure, local AI and workshop builds from PhoenixHQ." />
+  <meta property="og:image" content="https://phoenixnetwork.info/phoenix-512.png" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -296,14 +302,35 @@
         <span data-id="46" class="hidden sm:inline text-gold-dim/30">│</span>
         <span data-id="47" class="flex items-center gap-2">
           <span data-id="48" class="w-2 h-2 rounded-full bg-green pulse-dot inline-block"></span>
-          <span data-id="49" class="text-green">7 Nodes Active</span>
+          <span data-id="49" class="text-green">9 Nodes Active</span>
         </span>
         <span data-id="50" class="hidden sm:inline text-gold-dim/30">│</span>
         <span data-id="51" class="hidden md:inline">Gateway: <span data-id="52" class="text-muted">PhoenixCore RT-AX86U Pro</span></span>
         <span data-id="53" class="hidden lg:inline text-gold-dim/30">│</span>
         <span data-id="54" class="hidden lg:inline">Uplink: <span data-id="55" class="text-muted">PhoenixAscend</span></span>
-        <span data-id="56" class="hidden lg:inline text-gold-dim/30">│</span>
-        <span data-id="57" class="hidden lg:inline">Signal: <span data-id="58" class="text-green">NOMINAL</span></span>
+        <span class="hidden lg:inline text-gold-dim/30">│</span>
+        <span class="hidden lg:inline">DNS: <span class="text-muted">PhoenixNOC + elitedesk-noc</span></span>
+        <span data-id="56" class="hidden 2xl:inline text-gold-dim/30">│</span>
+        <span data-id="57" class="hidden 2xl:inline">Signal: <span data-id="58" class="text-green">NOMINAL</span></span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NOW FEATURING — PHOENIXGRADE NUTRISIM      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="featured-project" class="relative pt-16 md:pt-24 px-4 md:px-8 max-w-7xl mx-auto fade-in-section">
+      <p class="text-gold-dim text-xs tracking-[0.3em] uppercase font-mono mb-4">Now Featuring · Built on PHXPRIME-LX</p>
+      <div class="node-card rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-5" style="background: linear-gradient(135deg, #161008, #0d0a05); border-color: var(--gold-dim);">
+        <a href="nutrisim/" class="lg:col-span-3 block"><img src="nutrisim/banner.jpg" alt="AI-generated photos of six home-cooked meals from the PhoenixGrade eating simulation" class="w-full h-full object-cover object-left" loading="lazy"></a>
+        <div class="lg:col-span-2 p-6 md:p-8 flex flex-col justify-center">
+          <h2 class="font-display text-gold text-2xl md:text-4xl mb-3">PhoenixGrade Eating Simulation</h2>
+          <p class="text-text text-sm md:text-base leading-relaxed mb-3">100 simulated home cooks, 10 eating styles, one year. 681 recipes written by a local LLM, every ingredient checked against USDA data, every photo generated on one RTX 4070 Ti.</p>
+          <p class="text-muted text-xs leading-relaxed mb-6">An AI demo, not a nutrition study. Recipes not test-cooked yet; photos are AI.</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="nutrisim/" class="btn-gold inline-block text-center">Browse 681 Recipes</a>
+            <a href="https://github.com/daniel22782/nutrisim" class="btn-ghost inline-block text-center">GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -315,114 +342,129 @@
       <div data-id="61" class="mb-12 md:mb-16">
         <p data-id="62" class="text-gold-dim text-xs tracking-[0.3em] uppercase font-mono mb-2">Section 01</p>
         <h2 data-id="63" class="font-display text-gold text-3xl md:text-5xl tracking-wide">The Network</h2>
-        <p data-id="64" class="text-muted mt-3 text-sm md:text-base">Seven active nodes. One unified signal.</p>
+        <p data-id="64" class="text-muted mt-3 text-sm md:text-base">Nine active nodes. One unified signal.</p>
       </div>
 
-      <div data-id="65" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-        <!-- Node 01: PhoenixPrime -->
-        <div data-id="66" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="67" class="flex items-center justify-between mb-3">
-            <span data-id="68" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 01</span>
-            <span data-id="69" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="70" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="71" class="text-green tracking-wider uppercase">Active</span>
+      <div data-id="65" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6">
+        <!-- Node 01: PHXPRIME-LX -->
+        <a href="nodes.html#phxprime-lx" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 01</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="72" class="font-display text-gold text-xl mb-1">PhoenixPrime</h3>
-          <p data-id="73" class="text-muted text-xs italic mb-3">The seat of the operator. Where decisions become commands.</p>
-          <span data-id="74" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Operator Workstation / AI Hub</span>
-          <p data-id="75" class="font-mono text-gold-dim text-[0.65rem]">AMD Ryzen 9 5950X · RTX 4070 Ti</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">PHXPRIME-LX</h3>
+          <p class="text-muted text-xs italic mb-3">The seat of the operator. Where decisions become commands.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Operator Workstation / Local AI</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">Ryzen 9 5950X · RTX 4070 Ti · Kubuntu</p>
+        </a>
 
-        <!-- Node 02: WonderCave -->
-        <div data-id="76" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="77" class="flex items-center justify-between mb-3">
-            <span data-id="78" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 02</span>
-            <span data-id="79" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="80" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="81" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 02: BENBEN -->
+        <a href="nodes.html#benben" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 02</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="82" class="font-display text-gold text-xl mb-1">WonderCave</h3>
-          <p data-id="83" class="text-muted text-xs italic mb-3">Secrets buried deep. Services that never sleep.</p>
-          <span data-id="84" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">General Server / Storage Node</span>
-          <p data-id="85" class="font-mono text-gold-dim text-[0.65rem]">Intel Core i5-4590 · 32GB DDR3</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">BENBEN</h3>
+          <p class="text-muted text-xs italic mb-3">The perch where the Bennu lands. Stone is measured here before it is cut.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Fabrication CAD / Gaming</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">Ryzen 9 5950X · RTX 3060 12GB · Windows 11</p>
+        </a>
 
-        <!-- Node 03: DeepLumen -->
-        <div data-id="86" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="87" class="flex items-center justify-between mb-3">
-            <span data-id="88" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 03</span>
-            <span data-id="89" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="90" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="91" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 03: WonderCave -->
+        <a href="nodes.html#wondercave" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 03</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="92" class="font-display text-gold text-xl mb-1">DeepLumen</h3>
-          <p data-id="93" class="text-muted text-xs italic mb-3">The eye that sees through the dark. Render. Infer. Illuminate.</p>
-          <span data-id="94" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">GPU Compute / AI Inference</span>
-          <p data-id="95" class="font-mono text-gold-dim text-[0.65rem]">AMD Ryzen 7 5700G · RTX 3060 12GB</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">WonderCave</h3>
+          <p class="text-muted text-xs italic mb-3">Secrets buried deep. Services that never sleep.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Storage / Archive Server</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">i5-4590 · 32GB · RAID1 + btrfs vault</p>
+        </a>
 
-        <!-- Node 04: PhoenixArchive -->
-        <div data-id="96" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="97" class="flex items-center justify-between mb-3">
-            <span data-id="98" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 04</span>
-            <span data-id="99" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="100" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="101" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 04: DeepLumen -->
+        <a href="nodes.html#deeplumen" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 04</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="102" class="font-display text-gold text-xl mb-1">PhoenixArchive</h3>
-          <p data-id="103" class="text-muted text-xs italic mb-3">Nothing forgotten. Everything preserved. Time is just another index.</p>
-          <span data-id="104" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Long-Term Archival Storage</span>
-          <p data-id="105" class="font-mono text-gold-dim text-[0.65rem]">Intel Core i5-3470S · 4TB Raw Archival</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">DeepLumen</h3>
+          <p class="text-muted text-xs italic mb-3">The eye that sees through the dark. Render. Infer. Illuminate.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">GPU Node / Workout Screens</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">Ryzen 7 5700G · RTX 3060 12GB</p>
+        </a>
 
-        <!-- Node 05: PhoenixOffice -->
-        <div data-id="106" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="107" class="flex items-center justify-between mb-3">
-            <span data-id="108" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 05</span>
-            <span data-id="109" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="110" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="111" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 05: PhoenixNOC -->
+        <a href="nodes.html#phoenixnoc" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 05</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="112" class="font-display text-gold text-xl mb-1">PhoenixOffice</h3>
-          <p data-id="113" class="text-muted text-xs italic mb-3">The clock never stops. Neither does the workload.</p>
-          <span data-id="114" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Office Productivity Workstation</span>
-          <p data-id="115" class="font-mono text-gold-dim text-[0.65rem]">32 GB RAM · Stone Fabrication Node</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">PhoenixNOC</h3>
+          <p class="text-muted text-xs italic mb-3">The network watches itself. All signals flow through here.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">DNS (ns1) / DHCP</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">HP Elite 8300 USDT · Ubuntu 26.04</p>
+        </a>
 
-        <!-- Node 06: PhoenixNOC -->
-        <div data-id="116" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="117" class="flex items-center justify-between mb-3">
-            <span data-id="118" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 06</span>
-            <span data-id="119" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="120" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="121" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 06: elitedesk-noc -->
+        <a href="nodes.html#elitedesk-noc" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 06</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="122" class="font-display text-gold text-xl mb-1">PhoenixNOC</h3>
-          <p data-id="123" class="text-muted text-xs italic mb-3">The network watches itself. All signals flow through here.</p>
-          <span data-id="124" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Network Operations Center</span>
-          <p data-id="125" class="font-mono text-gold-dim text-[0.65rem]">Monitoring & Alerting · Diagnostics</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">elitedesk-noc</h3>
+          <p class="text-muted text-xs italic mb-3">The second voice. Every name answered twice, every certificate signed.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">DNS (ns2) / Internal CA</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">HP EliteDesk 800 G1 · step-ca</p>
+        </a>
 
-        <!-- Node 07: PhoenixFun -->
-        <div data-id="126" class="node-card rounded-lg p-5 md:p-6" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
-          <div data-id="127" class="flex items-center justify-between mb-3">
-            <span data-id="128" class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 07</span>
-            <span data-id="129" class="flex items-center gap-1.5 text-[0.65rem]">
-              <span data-id="130" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
-              <span data-id="131" class="text-green tracking-wider uppercase">Active</span>
+        <!-- Node 07: PhoenixTone -->
+        <a href="nodes.html#phoenixtone" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 07</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
             </span>
           </div>
-          <h3 data-id="132" class="font-display text-gold text-xl mb-1">PhoenixFun</h3>
-          <p data-id="133" class="text-muted text-xs italic mb-3">All work and no play is a misconfigured node. This one's for the people.</p>
-          <span data-id="134" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Entertainment / Media</span>
-          <p data-id="135" class="font-mono text-gold-dim text-[0.65rem]">Gaming · Media Serving</p>
-        </div>
+          <h3 class="font-display text-gold text-xl mb-1">PhoenixTone</h3>
+          <p class="text-muted text-xs italic mb-3">Every signal has a pitch. This one keeps the tempo.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Music / Scanning Desk</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">ROG Strix G513QM · Ryzen 9 5900HX</p>
+        </a>
+
+        <!-- Node 08: EMBER-RAIL -->
+        <a href="nodes.html#ember-rail" class="node-card rounded-lg p-5 md:p-6 block" style="background: linear-gradient(135deg, #0f0c08, #0a0805);">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-gold-dim text-[0.65rem] tracking-[0.2em]">NODE 08</span>
+            <span class="flex items-center gap-1.5 text-[0.65rem]">
+              <span class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
+              <span class="text-green tracking-wider uppercase">Active</span>
+            </span>
+          </div>
+          <h3 class="font-display text-gold text-xl mb-1">EMBER-RAIL</h3>
+          <p class="text-muted text-xs italic mb-3">A small fire on the rail. The workbench’s own nervous system.</p>
+          <span class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Workbench Controller</span>
+          <p class="font-mono text-gold-dim text-[0.65rem]">Orange Pi Zero 3 · Thermal printer</p>
+        </a>
       </div>
 
       <!-- PhoenixScribe — Featured Card -->
@@ -431,7 +473,7 @@
         <div data-id="138" class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div data-id="139" class="flex-1">
             <div data-id="140" class="flex items-center gap-3 mb-3">
-              <span data-id="141" class="font-mono text-gold text-[0.65rem] tracking-[0.2em]">FEATURED NODE</span>
+              <span data-id="141" class="font-mono text-gold text-[0.65rem] tracking-[0.2em]">NODE 09 · FEATURED</span>
               <span data-id="142" class="flex items-center gap-1.5 text-[0.65rem]">
                 <span data-id="143" class="w-1.5 h-1.5 rounded-full bg-green pulse-dot inline-block"></span>
                 <span data-id="144" class="text-green tracking-wider uppercase">Active</span>
@@ -440,13 +482,14 @@
             <h3 data-id="145" class="font-display text-gold text-2xl md:text-3xl mb-1">PhoenixScribe</h3>
             <p data-id="146" class="text-muted text-sm italic mb-3">The Scribe is always listening. From manuscript to machine — the signal persists.</p>
             <span data-id="147" class="inline-block text-[0.6rem] tracking-wider uppercase px-2 py-1 rounded border border-gold-dim/40 text-gold-dim mb-3">Proto-Node · Codex Machina</span>
-            <p data-id="148" class="font-mono text-gold-dim text-[0.65rem] mb-4">Mac mini (2024) · M4 Pro · macOS Tahoe</p>
+            <p data-id="148" class="font-mono text-gold-dim text-[0.65rem] mb-4">Mac mini (2024) · M4 Pro · 24GB</p>
           </div>
           <a data-id="149" href="DW4W.html" class="btn-ghost inline-flex items-center gap-2 self-start md:self-center whitespace-nowrap">
             View Codex <span data-id="150" class="text-base">→</span>
           </a>
         </div>
       </div>
+      <div class="mt-8 text-center"><a href="nodes.html" class="btn-ghost inline-block">Full Node Directory →</a></div>
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
@@ -603,12 +646,22 @@
         <div data-id="221" class="infra-row grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-4 md:px-8 py-4">
           <span data-id="222" class="text-gold text-sm font-display">PhoenixCore</span>
           <span data-id="223" class="text-text text-xs font-mono">RT-AX86U Pro</span>
-          <span data-id="224" class="text-muted text-xs hidden sm:block">Gateway · Asuswrt-Merlin</span>
+          <span data-id="224" class="text-muted text-xs hidden sm:block">Gateway · Asuswrt-Merlin · Wi-Fi</span>
         </div>
         <div data-id="225" class="infra-row grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-4 md:px-8 py-4">
           <span data-id="226" class="text-gold text-sm font-display">PhoenixAscend</span>
           <span data-id="227" class="text-text text-xs font-mono">RT-AX86U Pro</span>
-          <span data-id="228" class="text-muted text-xs hidden sm:block">Wireless Uplink Bridge · Asuswrt-Merlin</span>
+          <span data-id="228" class="text-muted text-xs hidden sm:block">Upstairs Media Bridge · Asuswrt-Merlin</span>
+        </div>
+        <div class="infra-row grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-4 md:px-8 py-4">
+          <span class="text-gold text-sm font-display">PhoenixVision Router</span>
+          <span class="text-text text-xs font-mono">TP-Link Archer AX3000</span>
+          <span class="text-muted text-xs hidden sm:block">Separate imaging network · camera fleet</span>
+        </div>
+        <div class="infra-row grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-4 md:px-8 py-4">
+          <span class="text-gold text-sm font-display">DNS · DHCP · CA</span>
+          <span class="text-text text-xs font-mono">PhoenixNOC + elitedesk-noc</span>
+          <span class="text-muted text-xs hidden sm:block">dnsmasq ns1/ns2 · step-ca · one device registry</span>
         </div>
         <div data-id="229" class="infra-row grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-4 md:px-8 py-4">
           <span data-id="230" class="text-gold text-sm font-display">Compute Backbone</span>

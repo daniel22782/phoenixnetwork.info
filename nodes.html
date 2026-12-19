@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Phoenix Network — Nodes</title>
+  <title>Phoenix Network — Node Directory</title>
+  <meta name="description" content="The machines of PhoenixHQ: a home network of named nodes, from a Ryzen/RTX AI workstation to a pair of EliteDesk DNS servers and an Orange Pi on a DIN rail." />
+  <meta property="og:title" content="Phoenix Network — Node Directory" />
+  <meta property="og:description" content="Every node has a name, a role, and a reason. The machines of PhoenixHQ, December 2026." />
+  <meta property="og:image" content="https://phoenixnetwork.info/phoenix-512.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.ico">
@@ -258,6 +262,27 @@
       letter-spacing: 0.08em;
     }
 
+    .status-standby { color: #e0a43c; }
+    .status-standby .status-dot { background: #e0a43c; box-shadow: 0 0 6px rgba(224, 164, 60, 0.5); }
+    .formerly {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .dir-intro {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 2.25rem;
+      text-align: center;
+    }
+    .dir-intro a, .node-note a { color: var(--gold); }
+    .node-index a { color: inherit; text-decoration: none; }
+    .node-index a:hover { color: var(--gold); }
+    .table-scroll { overflow-x: auto; }
+    .node-card { scroll-margin-top: 1rem; }
+
     /* Responsive */
     @media (max-width: 680px) {
       .node-card-body {
@@ -273,13 +298,22 @@
         flex-direction: column;
         gap: 0.2rem;
       }
+      .node-index .hide-sm { display: none; }
+      .plaque { padding: 1.5rem 1.1rem; }
+      .node-card-body { padding: 1rem; }
+      .infra-table td:first-child { width: auto; white-space: normal; }
+      .decom-table tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid rgba(244, 199, 106, 0.08); }
+      .decom-table td { display: inline; border: none; padding: 0 0.6rem 0 0; }
+      .decom-table td:last-child { display: block; padding-top: 0.25rem; }
+      .infra-table td { display: block; padding: 0.15rem 0; border: none; }
+      .infra-table tr { display: block; padding: 0.55rem 0; border-bottom: 1px solid rgba(244, 199, 106, 0.06); }
     }
   </style>
 </head>
 
 <body>
   <header class="site-header">
-    <img src="logo.png" alt="Phoenix Network Logo" class="header-logo" />
+    <a href="index.html"><img src="logo.png" alt="Phoenix Network Logo" class="header-logo" /></a>
     <nav>
       <a href="index.html">Home</a>
       <a href="mission.html">Mission</a>
@@ -298,13 +332,16 @@
         <p class="plaque-motto">PHOENIX NETWORK &bull; PHOENIXNETWORK.INFO</p>
       </div>
 
+      <p class="dir-intro">PhoenixNetwork is a home network run by one operator. Every machine has a name, a role and a reason. Its own DNS, DHCP and certificate authority run on two small HP office PCs, and the device names all come from one registry file. Updated December 2026.</p>
+
       <!-- Node Index -->
+      <div class="table-scroll">
       <table class="node-index">
         <thead>
           <tr>
             <th>#</th>
             <th>Node</th>
-            <th>Platform</th>
+            <th class="hide-sm">Platform</th>
             <th>Status</th>
             <th>Primary Role</th>
           </tr>
@@ -312,310 +349,406 @@
         <tbody>
           <tr>
             <td>01</td>
-            <td class="node-name">PhoenixPrime</td>
-            <td>Custom AMD Ryzen 9 5950X Build</td>
+            <td class="node-name"><a href="#phxprime-lx">PHXPRIME-LX</a></td>
+            <td class="hide-sm">Custom build &middot; Corsair 4000D</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>Operator Workstation / AI Hub</td>
+            <td>Operator Workstation / Local AI</td>
           </tr>
           <tr>
             <td>02</td>
-            <td class="node-name">WonderCave</td>
-            <td>Equus Nobilis Workstation</td>
+            <td class="node-name"><a href="#benben">BENBEN</a></td>
+            <td class="hide-sm">ASUS ROG Strix G10DK</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>General Server / Storage Node</td>
+            <td>Fabrication CAD / Gaming</td>
           </tr>
           <tr>
             <td>03</td>
-            <td class="node-name">DeepLumen</td>
-            <td>Custom AMD Build</td>
+            <td class="node-name"><a href="#wondercave">WonderCave</a></td>
+            <td class="hide-sm">Equus Nobilis tower</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>GPU Compute / AI Inference</td>
+            <td>Storage / Archive Server</td>
           </tr>
           <tr>
             <td>04</td>
-            <td class="node-name">PhoenixArchive</td>
-            <td>HP Compaq Elite 8300 USDT</td>
+            <td class="node-name"><a href="#deeplumen">DeepLumen</a></td>
+            <td class="hide-sm">Custom AMD build</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>Long-Term Archival Storage</td>
+            <td>GPU Node / Workout Screens</td>
           </tr>
           <tr>
             <td>05</td>
-            <td class="node-name">PhoenixOffice</td>
-            <td>Custom AMD Ryzen 9 5950X Build</td>
+            <td class="node-name"><a href="#phoenixnoc">PhoenixNOC</a></td>
+            <td class="hide-sm">HP Compaq Elite 8300 USDT</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>Office Productivity Workstation</td>
+            <td>DNS (ns1) / DHCP</td>
           </tr>
           <tr>
             <td>06</td>
-            <td class="node-name">PhoenixNOC</td>
-            <td>HP Compaq Elite 8300 USDT</td>
+            <td class="node-name"><a href="#elitedesk-noc">elitedesk-noc</a></td>
+            <td class="hide-sm">HP EliteDesk 800 G1 USDT</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>Network Operations Center</td>
+            <td>DNS (ns2) / Internal CA</td>
           </tr>
           <tr>
             <td>07</td>
-            <td class="node-name">PhoenixFun</td>
-            <td>Intel Xeon (Skylake, IBRS) (2) @ 2.5 GHz</td>
+            <td class="node-name"><a href="#phoenixscribe">PhoenixScribe</a></td>
+            <td class="hide-sm">Mac mini (2024)</td>
             <td class="status-active"><span class="status-dot"></span>Active</td>
-            <td>Entertainment / Media</td>
+            <td>macOS Creative Workstation</td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td class="node-name"><a href="#phoenixtone">PhoenixTone</a></td>
+            <td class="hide-sm">ASUS ROG Strix G513QM laptop</td>
+            <td class="status-active"><span class="status-dot"></span>Active</td>
+            <td>Music / Scanning Desk</td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td class="node-name"><a href="#ember-rail">EMBER-RAIL</a></td>
+            <td class="hide-sm">Orange Pi Zero 3 (DIN rail)</td>
+            <td class="status-active"><span class="status-dot"></span>Active</td>
+            <td>Workbench Controller</td>
           </tr>
         </tbody>
       </table>
+      </div>
 
       <hr class="section-divider" />
       <p class="section-label">Active Nodes</p>
 
-      <!-- NODE 01: PhoenixPrime -->
-      <div class="node-card">
+      <!-- NODE 01: PHXPRIME-LX -->
+      <div class="node-card" id="phxprime-lx">
         <div class="node-card-header">
           <span class="node-num">NODE 01</span>
-          <span class="node-title">PhoenixPrime</span>
-          <span class="node-tagline">"The seat of the operator. Where decisions become commands."</span>
+          <span class="node-title">PHXPRIME-LX</span>
+          <span class="node-tagline">&ldquo;The seat of the operator. Where decisions become commands.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
-              <tr><td>Hostname</td><td>PhoenixPrime</td></tr>
-              <tr><td>Platform</td><td>CORSAIR 4000D RS ARGB Mid-Tower</td></tr>
+              <tr><td>Hostname</td><td>PHXPRIME-LX <span class="formerly">(formerly PhoenixPrime (Windows))</span></td></tr>
+              <tr><td>Platform</td><td>Custom build &middot; CORSAIR 4000D RS ARGB mid-tower</td></tr>
               <tr><td>CPU</td><td>AMD Ryzen 9 5950X &mdash; 16c / 32t</td></tr>
-              <tr><td>RAM</td><td>32 GB</td></tr>
-              <tr><td>Motherboard</td><td>Asus ROG Strix B550-F Gaming WiFi II</td></tr>
+              <tr><td>RAM</td><td>32 GB DDR4</td></tr>
+              <tr><td>Motherboard</td><td>ASUS ROG Strix B550-F Gaming WiFi II</td></tr>
               <tr><td>Storage</td><td>Samsung 990 PRO 1 TB NVMe &middot; SPCC 1 TB SSD &times; 2</td></tr>
-              <tr><td>GPU</td><td>ASUS TUF Gaming NVIDIA GeForce RTX™ 4070 Ti OC Edition</td></tr>
-              <tr><td>OS</td><td>Windows 11 Pro</td></tr>
+              <tr><td>GPU</td><td>ASUS TUF RTX 4070 Ti OC &mdash; 12 GB</td></tr>
+              <tr><td>OS</td><td>Kubuntu 26.04.1 LTS &middot; KDE Plasma 6</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>Operator Workstation</li>
-              <li>Network Command Console</li>
-              <li>Development Environment</li>
-              <li>Blender/Unity/CAD Workstation</li>
-              <li>AI Operations Hub</li>
+              <li>Operator workstation</li>
+              <li>Local AI: Ollama LLMs, FLUX image generation</li>
+              <li>Unity / Blender / CAD builds</li>
+              <li>PhoenixVision capture and streaming hub (OBS + NVENC)</li>
+              <li>VM host (VMware, libvirt)</li>
             </ul>
-            <p class="node-note">Primary seat for all network management, development, and AI orchestration tasks.</p>
+            <p class="node-note">Phoenixed from Windows 11 to Linux in 2026: same hardware, new identity. Generated all 681 recipes and food photos for <a href="nutrisim/">PhoenixGrade Nutrisim</a> locally on the 4070 Ti.</p>
           </div>
         </div>
       </div>
-
-      <!-- NODE 02: WonderCave -->
-      <div class="node-card">
+      <!-- NODE 02: BENBEN -->
+      <div class="node-card" id="benben">
         <div class="node-card-header">
           <span class="node-num">NODE 02</span>
+          <span class="node-title">BENBEN</span>
+          <span class="node-tagline">&ldquo;The perch where the Bennu lands. Stone is measured here before it is cut.&rdquo;</span>
+        </div>
+        <div class="node-card-body">
+          <div>
+            <table class="spec-table">
+              <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
+              <tr><td>Hostname</td><td>BENBEN <span class="formerly">(formerly PhoenixOffice)</span></td></tr>
+              <tr><td>Platform</td><td>ASUS ROG Strix G10DK desktop</td></tr>
+              <tr><td>CPU</td><td>AMD Ryzen 9 5950X &mdash; 16c / 32t</td></tr>
+              <tr><td>RAM</td><td>32 GB DDR4-3200</td></tr>
+              <tr><td>Storage</td><td>Samsung 990 PRO 1 TB NVMe &middot; SPCC 1 TB SSD &times; 2</td></tr>
+              <tr><td>GPU</td><td>NVIDIA RTX 3060 &mdash; 12 GB</td></tr>
+              <tr><td>OS</td><td>Windows 11 (EmberStrike) &middot; Ubuntu (dual boot)</td></tr>
+            </table>
+          </div>
+          <div class="node-roles">
+            <p class="roles-label">Primary Roles</p>
+            <ul class="roles-list">
+              <li>Stone fabrication CAD and job files</li>
+              <li>Microcontroller bench (Arduino / ESP32)</li>
+              <li>Gaming and VR (EmberStrike)</li>
+              <li>DaVinci Resolve / RealityScan</li>
+              <li>Remote console for PHXPRIME-LX</li>
+            </ul>
+            <p class="node-note">Renamed in November 2026 after the benben stone, the perch of the Bennu at Heliopolis.</p>
+          </div>
+        </div>
+      </div>
+      <!-- NODE 03: WonderCave -->
+      <div class="node-card" id="wondercave">
+        <div class="node-card-header">
+          <span class="node-num">NODE 03</span>
           <span class="node-title">WonderCave</span>
-          <span class="node-tagline">"Secrets buried deep. Services that never sleep."</span>
+          <span class="node-tagline">&ldquo;Secrets buried deep. Services that never sleep.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
               <tr><td>Hostname</td><td>WonderCave</td></tr>
-              <tr><td>Platform</td><td>Equus Nobilis Workstation</td></tr>
-              <tr><td>CPU</td><td>Intel Core i5-4590</td></tr>
+              <tr><td>Platform</td><td>Equus Nobilis tower (ASUS H97M-E)</td></tr>
+              <tr><td>CPU</td><td>Intel Core i5-4590 &mdash; 4c / 4t</td></tr>
               <tr><td>RAM</td><td>32 GB DDR3</td></tr>
-              <tr><td>Motherboard</td><td class="tbd">Equus Nobilis OEM</td></tr>
-              <tr><td>Storage</td><td>500 GB SATA &middot; 1 TB RAID1 &middot; 256 GB NVMe &middot; 500 GB NVMe &middot; Root: LVM</td></tr>
-              <tr><td>GPU</td><td>None</td></tr>
-              <tr><td>OS</td><td>Ubuntu Server</td></tr>
+              <tr><td>Storage</td><td>Crucial P2 500 GB NVMe (OS) &middot; WD 256 GB NVMe &middot; PNY 1 TB SSD &times; 2 (RAID1) &middot; Toshiba 1 TB HDD &times; 4 (btrfs vault)</td></tr>
+              <tr><td>GPU</td><td>Intel HD 4600 (integrated)</td></tr>
+              <tr><td>OS</td><td>Ubuntu 24.04.5 LTS</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>General-Purpose Server</li>
-              <li>Internal Services Hosting</li>
-              <li>Storage Node</li>
-              <li>LVM-Managed Data Pool</li>
+              <li>SMB file server</li>
+              <li>Archive and backup vault</li>
+              <li>PostgreSQL</li>
+              <li>Docker host</li>
             </ul>
-            <p class="node-note">Multi-drive configuration with LVM root. Reliable mid-tier compute and storage platform.</p>
+            <p class="node-note">Took over the archive role in November 2026, when PhoenixArchive&rsquo;s four drives moved inside it.</p>
           </div>
         </div>
       </div>
-
-      <!-- NODE 03: DeepLumen -->
-      <div class="node-card">
+      <!-- NODE 04: DeepLumen -->
+      <div class="node-card" id="deeplumen">
         <div class="node-card-header">
-          <span class="node-num">NODE 03</span>
+          <span class="node-num">NODE 04</span>
           <span class="node-title">DeepLumen</span>
-          <span class="node-tagline">"The eye that sees through the dark. Render. Infer. Illuminate."</span>
+          <span class="node-tagline">&ldquo;The eye that sees through the dark. Render. Infer. Illuminate.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
               <tr><td>Hostname</td><td>DeepLumen</td></tr>
-              <tr><td>Platform</td><td>Custom AMD Build</td></tr>
+              <tr><td>Platform</td><td>Custom AMD build</td></tr>
               <tr><td>CPU</td><td>AMD Ryzen 7 5700G &mdash; 8c / 16t</td></tr>
-              <tr><td>RAM</td><td>16 GB DDR4</td></tr>
+              <tr><td>RAM</td><td>32 GB DDR4</td></tr>
               <tr><td>Motherboard</td><td>ASUS PRIME B550M-A WIFI II</td></tr>
               <tr><td>Storage</td><td>PNY CS2241 500 GB NVMe</td></tr>
-              <tr><td>GPU</td><td>NVIDIA RTX 3060 &mdash; 12 GB VRAM</td></tr>
-              <tr><td>OS</td><td>Ubuntu 24.04.4 LTS</td></tr>
+              <tr><td>GPU</td><td>NVIDIA RTX 3060 &mdash; 12 GB</td></tr>
+              <tr><td>OS</td><td>Ubuntu 26.04.1 LTS &middot; XFCE</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>GPU Compute Node</li>
-              <li>AI Inference</li>
-              <li>Machine Learning Workloads</li>
-              <li>Media Encoding / Rendering</li>
+              <li>AscendantCore: a Unity game on the rower, elliptical and bike screens</li>
+              <li>PhoenixVision web server and RTMP ingest</li>
+              <li>GPU compute</li>
             </ul>
-            <p class="node-note">Primary inference engine for local AI model serving. RTX 3060 12 GB powers network-wide GPU compute.</p>
+            <p class="node-note">Drives one display per machine in the home gym.</p>
           </div>
         </div>
       </div>
-
-      <!-- NODE 04: PhoenixArchive -->
-      <div class="node-card">
-        <div class="node-card-header">
-          <span class="node-num">NODE 04</span>
-          <span class="node-title">PhoenixArchive</span>
-          <span class="node-tagline">"Nothing forgotten. Everything preserved. Time is just another index."</span>
-        </div>
-        <div class="node-card-body">
-          <div>
-            <table class="spec-table">
-              <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
-              <tr><td>Hostname</td><td>PhoenixArchive</td></tr>
-              <tr><td>Platform</td><td>HP Compaq Elite 8300 USDT</td></tr>
-              <tr><td>CPU</td><td>Intel Core i5-3470S</td></tr>
-              <tr><td>RAM</td><td>16 GB</td></tr>
-              <tr><td>Motherboard</td><td>HP Compaq Elite 8300 OEM</td></tr>
-              <tr><td>Storage</td><td>Samsung 860 EVO 250 GB (OS) &middot; Sabrent 1 TB &times; 4 (HDDA&ndash;HDDD)</td></tr>
-              <tr><td>GPU</td><td>None &mdash; USDT form factor</td></tr>
-              <tr><td>OS</td><td class="tbd">Linux (Operator Managed)</td></tr>
-            </table>
-          </div>
-          <div class="node-roles">
-            <p class="roles-label">Primary Roles</p>
-            <ul class="roles-list">
-              <li>Long-Term Archival Storage</li>
-              <li>Backup Target</li>
-              <li>Cold Data Repository</li>
-              <li>Historical Record Keeping</li>
-            </ul>
-            <p class="node-note">Four-drive array mapped HDDA&ndash;HDDD. 4 TB raw archival capacity. Low-power, reliable USDT platform.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- NODE 05: PhoenixOffice -->
-      <div class="node-card">
+      <!-- NODE 05: PhoenixNOC -->
+      <div class="node-card" id="phoenixnoc">
         <div class="node-card-header">
           <span class="node-num">NODE 05</span>
-          <span class="node-title">PhoenixOffice</span>
-          <span class="node-tagline">"The clock never stops. Neither does the workload."</span>
+          <span class="node-title">PhoenixNOC</span>
+          <span class="node-tagline">&ldquo;The network watches itself. All signals flow through here.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
-              <tr><td>Hostname</td><td>PhoenixOffice</td></tr>
-              <tr><td>Platform</td><td class="tbd">TBD</td></tr>
-              <tr><td>CPU</td><td class="tbd">TBD</td></tr>
-              <tr><td>RAM</td><td>32 GB</td></tr>
-              <tr><td>Motherboard</td><td class="tbd">TBD</td></tr>
-              <tr><td>Storage</td><td class="tbd">TBD</td></tr>
-              <tr><td>GPU</td><td class="tbd">TBD</td></tr>
-              <tr><td>OS</td><td class="tbd">TBD</td></tr>
+              <tr><td>Hostname</td><td>PhoenixNOC <span class="formerly">(formerly PhoenixPOS)</span></td></tr>
+              <tr><td>Platform</td><td>HP Compaq Elite 8300 USDT</td></tr>
+              <tr><td>CPU</td><td>Intel Core i5-3470S &mdash; 4c / 4t</td></tr>
+              <tr><td>RAM</td><td>8 GB DDR3</td></tr>
+              <tr><td>GPU</td><td>Intel HD (integrated)</td></tr>
+              <tr><td>OS</td><td>Ubuntu 26.04.1 LTS &middot; Cockpit</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>Office Productivity Workstation</li>
-              <li>File Access</li>
-              <li>Document Management</li>
-              <li>Operational Support</li>
-              <li>Blender/Unity/CAD Workstation</li>
-              <li>Stone Fabrication Node</li>
+              <li>Primary DNS (ns1)</li>
+              <li>DHCP for the main LAN</li>
+              <li>Device registry deploys</li>
+              <li>Monitoring</li>
             </ul>
-            <p class="node-note">RAM confirmed at 32 GB. Remaining hardware specifications pending operator documentation.</p>
+            <p class="node-note">Took DHCP and DNS off the router in November 2026. Every device on the LAN is named from one registry file.</p>
           </div>
         </div>
       </div>
-
-      <!-- NODE 06: PhoenixNOC -->
-      <div class="node-card">
+      <!-- NODE 06: elitedesk-noc -->
+      <div class="node-card" id="elitedesk-noc">
         <div class="node-card-header">
           <span class="node-num">NODE 06</span>
-          <span class="node-title">PhoenixNOC</span>
-          <span class="node-tagline">"The network watches itself. All signals flow through here."</span>
+          <span class="node-title">elitedesk-noc</span>
+          <span class="node-tagline">&ldquo;The second voice. Every name answered twice, every certificate signed.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
-              <tr><td>Hostname</td><td>PhoenixNOC <span style="font-size:0.75rem;color:var(--muted);font-style:italic;">(formerly NeonForge-02)</span></td></tr>
-              <tr><td>Platform</td><td class="tbd">TBD</td></tr>
-              <tr><td>CPU</td><td class="tbd">TBD</td></tr>
-              <tr><td>RAM</td><td class="tbd">TBD</td></tr>
-              <tr><td>Motherboard</td><td class="tbd">TBD</td></tr>
-              <tr><td>Storage</td><td class="tbd">TBD</td></tr>
-              <tr><td>GPU</td><td>None</td></tr>
-              <tr><td>OS</td><td class="tbd">TBD</td></tr>
+              <tr><td>Hostname</td><td>elitedesk-noc</td></tr>
+              <tr><td>Platform</td><td>HP EliteDesk 800 G1 USDT</td></tr>
+              <tr><td>CPU</td><td>Intel Core i5-4570S &mdash; 4c / 4t</td></tr>
+              <tr><td>RAM</td><td>8 GB DDR3</td></tr>
+              <tr><td>Storage</td><td>Patriot Burst Elite 240 GB SSD</td></tr>
+              <tr><td>GPU</td><td>Intel HD 4600 (integrated)</td></tr>
+              <tr><td>OS</td><td>Ubuntu 26.04.1 LTS</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>Network Operations Center</li>
-              <li>Monitoring &amp; Alerting</li>
-              <li>Diagnostics</li>
-              <li>Traffic Analysis</li>
-              <li>Uptime Tracking</li>
+              <li>Secondary DNS (ns2)</li>
+              <li>Internal certificate authority (step-ca)</li>
+              <li>HTTPS for LAN services</li>
             </ul>
-            <p class="node-note">Repurposed from NeonForge-02. Designated network monitoring hub. Full hardware profile pending.</p>
+            <p class="node-note">Wired straight into PhoenixCore, the gateway.</p>
           </div>
         </div>
       </div>
-
-      <!-- NODE 07: PhoenixFun -->
-      <div class="node-card">
+      <!-- NODE 07: PhoenixScribe -->
+      <div class="node-card" id="phoenixscribe">
         <div class="node-card-header">
           <span class="node-num">NODE 07</span>
-          <span class="node-title">PhoenixFun</span>
-          <span class="node-tagline">"All work and no play is a misconfigured node. This one's for the people."</span>
+          <span class="node-title">PhoenixScribe</span>
+          <span class="node-tagline">&ldquo;The Scribe is always listening. From manuscript to machine &mdash; the signal persists.&rdquo;</span>
         </div>
         <div class="node-card-body">
           <div>
             <table class="spec-table">
               <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
-              <tr><td>Hostname</td><td>PhoenixFun</td></tr>
-              <tr><td>Platform</td><td class="tbd">TBD</td></tr>
-              <tr><td>CPU</td><td class="tbd">TBD</td></tr>
-              <tr><td>RAM</td><td class="tbd">TBD</td></tr>
-              <tr><td>Motherboard</td><td class="tbd">TBD</td></tr>
-              <tr><td>Storage</td><td class="tbd">TBD</td></tr>
-              <tr><td>GPU</td><td class="tbd">TBD</td></tr>
-              <tr><td>OS</td><td class="tbd">TBD</td></tr>
+              <tr><td>Hostname</td><td>PhoenixScribe</td></tr>
+              <tr><td>Platform</td><td>Apple Mac mini (2024)</td></tr>
+              <tr><td>CPU</td><td>Apple M4 Pro &mdash; 12 cores (8P + 4E)</td></tr>
+              <tr><td>RAM</td><td>24 GB unified</td></tr>
+              <tr><td>Storage</td><td>500 GB internal SSD</td></tr>
+              <tr><td>GPU</td><td>M4 Pro 16-core (integrated)</td></tr>
+              <tr><td>OS</td><td>macOS 27</td></tr>
             </table>
           </div>
           <div class="node-roles">
             <p class="roles-label">Primary Roles</p>
             <ul class="roles-list">
-              <li>Entertainment</li>
-              <li>Media Serving</li>
-              <li>Gaming</li>
-              <li>Recreational Services</li>
+              <li>Design and illustration (Adobe, Wacom)</li>
+              <li>AirPlay receiver</li>
+              <li>LAN web page</li>
             </ul>
-            <p class="node-note">External reachability via tetravalent.dcoleman.net unconfirmed. Local network access only until routing is verified.</p>
+            <p class="node-note">Its Renaissance alter ego lives in the <a href="DW4W.html">Codex Machina DW4W</a>.</p>
+          </div>
+        </div>
+      </div>
+      <!-- NODE 08: PhoenixTone -->
+      <div class="node-card" id="phoenixtone">
+        <div class="node-card-header">
+          <span class="node-num">NODE 08</span>
+          <span class="node-title">PhoenixTone</span>
+          <span class="node-tagline">&ldquo;Every signal has a pitch. This one keeps the tempo.&rdquo;</span>
+        </div>
+        <div class="node-card-body">
+          <div>
+            <table class="spec-table">
+              <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
+              <tr><td>Hostname</td><td>PhoenixTone</td></tr>
+              <tr><td>Platform</td><td>ASUS ROG Strix G513QM laptop</td></tr>
+              <tr><td>CPU</td><td>AMD Ryzen 9 5900HX &mdash; 8c / 16t</td></tr>
+              <tr><td>RAM</td><td>64 GB DDR4</td></tr>
+              <tr><td>Storage</td><td>Samsung 1 TB NVMe &times; 2</td></tr>
+              <tr><td>GPU</td><td>NVIDIA RTX 3060 Laptop &mdash; 6 GB</td></tr>
+              <tr><td>OS</td><td>Ubuntu 24.04 (lowlatency) &middot; Windows 11 (EmberGate)</td></tr>
+            </table>
+          </div>
+          <div class="node-roles">
+            <p class="roles-label">Primary Roles</p>
+            <ul class="roles-list">
+              <li>Music / DAW</li>
+              <li>Scanning and object ingest</li>
+              <li>Admin console for the upstairs rack</li>
+              <li>DLNA media server</li>
+            </ul>
+            <p class="node-note">Lives upstairs in AscendantCore, next to the EliteDesk rack.</p>
+          </div>
+        </div>
+      </div>
+      <!-- NODE 09: EMBER-RAIL -->
+      <div class="node-card" id="ember-rail">
+        <div class="node-card-header">
+          <span class="node-num">NODE 09</span>
+          <span class="node-title">EMBER-RAIL</span>
+          <span class="node-tagline">&ldquo;A small fire on the rail. The workbench&rsquo;s own nervous system.&rdquo;</span>
+        </div>
+        <div class="node-card-body">
+          <div>
+            <table class="spec-table">
+              <tr><td>Status</td><td class="status-active"><span class="status-dot"></span>Active</td></tr>
+              <tr><td>Hostname</td><td>EMBER-RAIL</td></tr>
+              <tr><td>Platform</td><td>Orange Pi Zero 3 on a DIN rail</td></tr>
+              <tr><td>CPU</td><td>Allwinner H618 &mdash; 4 &times; Cortex-A53</td></tr>
+              <tr><td>RAM</td><td>4 GB LPDDR4</td></tr>
+              <tr><td>Storage</td><td>microSD</td></tr>
+              <tr><td>GPU</td><td>Mali-G31 (integrated)</td></tr>
+              <tr><td>OS</td><td>Ubuntu 24.04.5 LTS (Orange Pi build)</td></tr>
+            </table>
+          </div>
+          <div class="node-roles">
+            <p class="roles-label">Primary Roles</p>
+            <ul class="roles-list">
+              <li>Thermal receipt printer server</li>
+              <li>IR remote sniffer</li>
+              <li>Bench utilities</li>
+            </ul>
+            <p class="node-note">Prints receipts, labels, quest sheets and the occasional four-foot banner.</p>
           </div>
         </div>
       </div>
 
-      <!-- Decommissioned -->
+      <!-- Edge devices -->
       <hr class="section-divider" />
-      <p class="section-label">Decommissioned Nodes</p>
+      <p class="section-label">Edge &amp; Field Devices</p>
+      <table class="infra-table">
+        <tr><td>PhoenixVision Cameras</td><td><strong style="color:var(--text);">PV-Nulllab-01 to 06</strong> &mdash; ESP32-S3 camera boards on their own imaging network, including the outdoor wildlife observatory</td></tr>
+        <tr><td>Turret 01</td><td><strong style="color:var(--text);">XIAO ESP32-S3 Sense</strong> &mdash; pan-tilt camera on two MG996R servos in a LEGO Technic frame, live MJPEG stream and web controls (December 2026)</td></tr>
+        <tr><td>AscendantCore Sensors</td><td><strong style="color:var(--text);">ESP32</strong> &mdash; rower, elliptical and bike telemetry for the workout screens on DeepLumen</td></tr>
+        <tr><td>ergo</td><td><strong style="color:var(--text);">Debian 13 VM</strong> &mdash; VMware guest on PHXPRIME-LX, bridged to the main LAN</td></tr>
+        <tr><td>EUPHROSYNE</td><td><strong style="color:var(--text);">Xbox Series X</strong> &mdash; Parlor console, sharing The Horizon display wall with PHXPRIME-LX</td></tr>
+      </table>
+
+      <!-- Standby / Decommissioned -->
+      <hr class="section-divider" />
+      <p class="section-label">Standby, Renamed &amp; Decommissioned</p>
       <table class="decom-table">
         <tr>
+          <td>PhoenixArchive</td>
+          <td>HP Compaq Elite 8300 USDT</td>
+          <td><span class="status-standby">&#9679; Standby</span></td>
+          <td>Powered off November 2026 after its four archive drives moved into WonderCave. Linux rebuild planned.</td>
+        </tr>
+        <tr>
+          <td>PhoenixPrime</td>
+          <td>Windows 11 identity</td>
+          <td><span class="status-decom">&#8594; Renamed</span></td>
+          <td>Same hardware, now PHXPRIME-LX on Kubuntu.</td>
+        </tr>
+        <tr>
+          <td>PhoenixOffice</td>
+          <td>Windows workstation</td>
+          <td><span class="status-decom">&#8594; Renamed</span></td>
+          <td>Now BENBEN. PhoenixOffice is the room it sits in.</td>
+        </tr>
+        <tr>
+          <td>PhoenixFun</td>
+          <td>Offsite Linux shell</td>
+          <td><span class="status-decom">&#x2715; Retired</span></td>
+          <td>No longer used.</td>
+        </tr>
+        <tr>
           <td>PhoenixRes</td>
-          <td>Residential Node</td>
+          <td>Residential node</td>
           <td><span class="status-decom">&#x2715; Decommissioned</span></td>
-          <td>Removed from service. No longer part of the Phoenix Network.</td>
+          <td>Removed from service.</td>
         </tr>
       </table>
 
@@ -625,26 +758,28 @@
       <table class="infra-table">
         <tr>
           <td>Gateway</td>
-          <td><strong style="color:var(--text);">PhoenixCore</strong> &mdash; RT-AX86U Pro &middot; Asuswrt-Merlin &middot; aarch64 &middot; Linux 4.19.183</td>
+          <td><strong style="color:var(--text);">PhoenixCore</strong> &mdash; ASUS RT-AX86U Pro &middot; Asuswrt-Merlin &middot; routing and Wi-Fi (DHCP and DNS handed to the NOCs)</td>
         </tr>
         <tr>
-          <td>Wireless Uplink Bridge</td>
-          <td><strong style="color:var(--text);">PhoenixAscend</strong> &mdash; RT-AX86U Pro &middot; Asuswrt-Merlin &middot; aarch64 &middot; Linux 4.19.183</td>
+          <td>Upstairs Bridge</td>
+          <td><strong style="color:var(--text);">PhoenixAscend</strong> &mdash; ASUS RT-AX86U Pro &middot; Asuswrt-Merlin &middot; media bridge feeding the AscendantCore rack</td>
+        </tr>
+        <tr>
+          <td>Imaging Network</td>
+          <td><strong style="color:var(--text);">PhoenixVision Router</strong> &mdash; TP-Link Archer AX3000 &middot; separate subnet for the camera fleet, with an Archer C54 extender out to the wildlife observatory</td>
         </tr>
         <tr>
           <td>Compute Rack Backbone</td>
-          <td><strong style="color:var(--text);">TP-Link TL-SG116</strong> &mdash; 16 Port Unmanaged Gigabit Ethernet Network Switch</td>
+          <td><strong style="color:var(--text);">TP-Link TL-SG116</strong> &mdash; 16-port unmanaged gigabit switch</td>
         </tr>
-
         <tr>
           <td>Parlor Uplink</td>
-          <td><strong style="color:var(--text);">TP-Link TL-SG108</strong> &mdash; 8 Port Unmanaged Gigabit Ethernet Network Switch</td>
+          <td><strong style="color:var(--text);">TP-Link TL-SG108</strong> &mdash; 8-port unmanaged gigabit switch</td>
         </tr>
         <tr>
           <td>Diagnostics Uplink</td>
-          <td><strong style="color:var(--text);">TP-Link TL-SG108</strong> &mdash; 8 Port Unmanaged Gigabit Ethernet Network Switch</td>
+          <td><strong style="color:var(--text);">TP-Link TL-SG108</strong> &mdash; 8-port unmanaged gigabit switch</td>
         </tr>
-
         <tr>
           <td>NAS &mdash; SHUTTLE</td>
           <td>1 TB USB NVMe &middot; Samba via PhoenixCore</td>
@@ -656,7 +791,7 @@
       </table>
 
       <div class="plaque-footer">
-        PHOENIX NETWORK &bull; NODE DIRECTORY &bull; OPERATOR REFERENCE &bull; MAY 2026
+        PHOENIX NETWORK &bull; NODE DIRECTORY &bull; OPERATOR REFERENCE &bull; DECEMBER 2026
       </div>
 
     </div>

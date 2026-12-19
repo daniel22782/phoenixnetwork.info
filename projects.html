@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phoenix Network — Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Projects from PhoenixHQ: a year-long eating simulation with 681 AI-written recipes run on one consumer GPU, plus the workshop builds and writing behind PhoenixNetwork." />
+  <meta property="og:title" content="Phoenix Network — Projects" />
+  <meta property="og:description" content="Local AI, home infrastructure and workshop builds from PhoenixHQ." />
+  <meta property="og:image" content="https://phoenixnetwork.info/nutrisim/banner.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico">
+  <style>
+    .proj-wrapper { max-width: 960px; width: 100%; }
+    .dir-logo {
+      width: 100px; height: auto; margin-bottom: 1rem;
+      filter: drop-shadow(0 0 12px rgba(244, 199, 106, 0.25));
+    }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-soft); margin-bottom: 1.25rem;
+    }
+    .intro { color: var(--muted); font-size: 0.92rem; line-height: 1.7; max-width: 680px; margin: 0 auto 2.25rem; text-align: center; }
+
+    /* Featured project */
+    .feature {
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(244, 199, 106, 0.03);
+    }
+    .feature img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+    .feature-body { padding: 1.5rem 1.75rem 1.75rem; }
+    .kicker { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft); }
+    .feature h3 { margin: 0.4rem 0 0.75rem; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--gold); font-weight: 600; }
+    .feature p { color: var(--text); line-height: 1.7; font-size: 0.95rem; margin: 0 0 0.9rem; }
+    .feature p.muted { color: var(--muted); font-size: 0.86rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
+    .stat { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; text-align: center; }
+    .stat b { display: block; font-size: 1.35rem; color: var(--gold); font-weight: 600; }
+    .stat span { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none;
+      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+    }
+    .btn-gold { background: var(--gold); color: #120c03; }
+    .btn-gold:hover { background: #ffd98a; }
+    .btn-ghost { border: 1px solid var(--gold-soft); color: var(--gold); }
+    .btn-ghost:hover { background: rgba(244, 199, 106, 0.08); }
+
+    /* Project grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem;
+      background: rgba(5, 5, 7, 0.6);
+    }
+    .card h4 { margin: 0 0 0.2rem; color: var(--gold); letter-spacing: 0.1em; font-size: 0.95rem; font-weight: 600; }
+    .card .tag { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-soft); }
+    .card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 0.6rem 0 0; }
+    a.card { display: block; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    a.card:hover { border-color: var(--gold-soft); background: rgba(244, 199, 106, 0.04); }
+    .status { float: right; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e0a43c; }
+    .status.live { color: #3eca6e; }
+
+    @media (max-width: 680px) {
+      .plaque { padding: 1.5rem 1.1rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .feature-body { padding: 1.2rem; }
+      .site-header { padding: 1rem; }
+      nav a { margin-left: 0.9rem; font-size: 0.72rem; }
+      .header-logo { height: 48px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html"><img src="logo.png" alt="Phoenix Network Logo" class="header-logo" /></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mission.html">Mission</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="projects.html" class="active">Projects</a>
+    </nav>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="plaque proj-wrapper">
+
+      <div class="plaque-header">
+        <img src="logo.png" alt="Phoenix Network Logo" class="dir-logo" />
+        <h2 class="plaque-title">PROJECTS</h2>
+        <p class="plaque-motto">BUILT AT PHOENIXHQ</p>
+      </div>
+
+      <p class="intro">What the nodes are for. Local AI on consumer hardware, home infrastructure run like a small data center, and workshop builds with ESP32 boards, servos and LEGO.</p>
+
+      <p class="section-label">Featured</p>
+      <div class="feature">
+        <a href="nutrisim/"><img src="nutrisim/banner.jpg" alt="PhoenixGrade eating simulation: AI-generated photos of home-cooked meals" loading="lazy" /></a>
+        <div class="feature-body">
+          <span class="kicker">Local AI &middot; Simulation &middot; December 2026</span>
+          <h3>PhoenixGrade Eating Simulation</h3>
+          <p>100 simulated home cooks eat 10 eating styles for a year. A local LLM wrote every recipe, each ingredient is matched to USDA nutrition data through <a href="https://github.com/Nutriterm/nutriterm" style="color:var(--gold)">Nutriterm</a>, and each person keeps a real food diary. Everything, including the food photos, ran on one RTX 4070 Ti in <a href="nodes.html#phxprime-lx" style="color:var(--gold)">PHXPRIME-LX</a>.</p>
+          <p class="muted">An AI demonstration, not a nutrition study. The recipes have not been test-cooked yet and the photos are AI-generated. The nutrient gaps hold up; the weight ranking mostly reflects one assumption, and the write-up shows the control run that proves it.</p>
+          <div class="stats">
+            <div class="stat"><b>681</b><span>Recipes</span></div>
+            <div class="stat"><b>10</b><span>Eating styles</span></div>
+            <div class="stat"><b>36,500</b><span>Diary days</span></div>
+            <div class="stat"><b>1</b><span>Consumer GPU</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="nutrisim/">Browse the recipes</a>
+            <a class="btn btn-ghost" href="https://github.com/daniel22782/nutrisim">Code &amp; results on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+      <p class="section-label">In the Workshop</p>
+      <div class="grid">
+        <div class="card">
+          <span class="status">Running</span>
+          <h4>AscendantCore</h4>
+          <span class="tag">Unity &middot; ESP32 &middot; Home gym</span>
+          <p>A Unity game that runs on screens in front of a rower, an elliptical and a bike, driven by ESP32 sensors on each machine. Built headless on PHXPRIME-LX and deployed to DeepLumen.</p>
+        </div>
+        <div class="card">
+          <span class="status">Running</span>
+          <h4>PhoenixVision</h4>
+          <span class="tag">ESP32-S3 &middot; OBS &middot; Imaging network</span>
+          <p>A fleet of ESP32-S3 cameras on its own subnet, including an outdoor wildlife observatory, captured and streamed through OBS with NVENC.</p>
+        </div>
+        <div class="card">
+          <span class="status">In progress</span>
+          <h4>Turret 01</h4>
+          <span class="tag">XIAO ESP32-S3 Sense &middot; Servos &middot; LEGO Technic</span>
+          <p>A pan-tilt camera head: two MG996R servos in a Technic frame, a live MJPEG stream and a web page with sliders. A twin and a battery-powered FPV car are next.</p>
+        </div>
+        <div class="card">
+          <span class="status">Running</span>
+          <h4>Self-hosted DNS, DHCP &amp; CA</h4>
+          <span class="tag">dnsmasq &middot; step-ca &middot; Ubuntu</span>
+          <p>Two old HP office PCs took DNS, DHCP and TLS off the router. Every device is named from one registry file and deployed to both NOCs. See the <a href="nodes.html" style="color:var(--gold)">node directory</a>.</p>
+        </div>
+        <div class="card">
+          <span class="status">Running</span>
+          <h4>EMBER-RAIL Receipts</h4>
+          <span class="tag">Orange Pi &middot; Thermal printer &middot; Python</span>
+          <p>A thermal receipt printer on a DIN-rail Orange Pi that prints generated art, quest sheets and a four-foot growth chart as one long strip.</p>
+        </div>
+        <div class="card">
+          <span class="status">Prototype</span>
+          <h4>Hydrovac Hero</h4>
+          <span class="tag">Unity &middot; Game</span>
+          <p>An arcade game about daylighting buried utilities with a hydro-excavation truck: dig with the water wand, vacuum the slurry, and don&rsquo;t hit the gas line.</p>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+      <p class="section-label">On This Site</p>
+      <div class="grid">
+        <a class="card" href="DW4W.html"><span class="status live">Page</span><h4>Codex Machina DW4W</h4><span class="tag">Speculative design</span><p>PhoenixScribe, the Mac mini, reimagined as a walnut-and-brass reliquary from Leonardo&rsquo;s workshop.</p></a>
+        <a class="card" href="dnscascade.html"><span class="status live">Page</span><h4>DNS Cascade Simulator</h4><span class="tag">Interactive</span><p>Pick a scenario and see whether it triggers a &ldquo;DNS cascade&rdquo; between what you expect and what you get.</p></a>
+        <a class="card" href="PN-PHL313K.html"><span class="status live">Page</span><h4>PN-PHL313K Logic Reference</h4><span class="tag">Study guide</span><p>A five-module reference for sentential and predicate logic, inference rules and proof templates.</p></a>
+        <a class="card" href="singingbox.html"><span class="status live">Page</span><h4>The Blue Box That Sang</h4><span class="tag">Story</span><p>A short fictional introduction to phone phreaks and 2600 culture.</p></a>
+        <a class="card" href="phoenixspeak.html"><span class="status live">Page</span><h4>PhoenixSpeak</h4><span class="tag">Lore</span><p>The mythic command codex of PhoenixNetwork.</p></a>
+        <a class="card" href="teetteet.html"><span class="status live">Page</span><h4>Teet Teet Nation</h4><span class="tag">Story</span><p>Two generations of Carolina wrens declare independence over Liberty Municipal Park.</p></a>
+        <a class="card" href="PN-EXUBERANT-STORYPUSHER.html"><span class="status live">Page</span><h4>PN-EXUBERANT-STORYPUSHER</h4><span class="tag">PhoenixGraph node card</span><p>A node card from PhoenixGraph, the knowledge graph behind PhoenixNetwork.</p></a>
+        <a class="card" href="pn-fugue.html"><span class="status live">Page</span><h4>PN-FUGUE-&infin;</h4><span class="tag">Node simulation</span><p>A node that drifts, dissolves and reboots itself forever.</p></a>
+      </div>
+
+      <div class="plaque-footer">
+        PHOENIX NETWORK &bull; PROJECTS &bull; DECEMBER 2026
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year"></span> Phoenix Network</span>
+    <span class="footer-motto">FIRE BELOW &bull; FLIGHT ABOVE</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
