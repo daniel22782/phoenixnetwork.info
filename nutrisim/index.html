@@ -12,7 +12,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
 a{color:var(--accent)}
 .intro{max-width:1100px;margin:0 auto;padding:24px 20px 8px}
-.intro img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+.intro img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
 .intro h1{color:var(--rose);font-size:26px;margin:20px 0 6px}
 .intro p{margin:6px 0;max-width:780px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
@@ -29,18 +29,29 @@ button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:18px 20px;max-width:1400px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .card:hover,.card:target{border-color:var(--green)}
-.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;margin-bottom:8px}
+.ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;margin-bottom:8px}
 .tag{display:inline-block;font-size:12px;color:var(--green);margin-right:8px}
 .card h3{margin:6px 0 8px;font-size:16px;color:var(--rose)}
 .m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--dim)}.m b{color:var(--rose)}
 details{margin-top:8px}summary{color:var(--sand);cursor:pointer}
 ul,ol{margin:6px 0;padding-left:20px;font-size:13px}li{margin:2px 0}li small{color:var(--dim)}
 .more{display:block;margin:0 auto 40px;padding:8px 22px}
+@media (max-width:640px){
+  .intro{padding:14px 12px 4px}.intro h1{font-size:22px}
+  header{padding:8px 12px}
+  #styles{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  #styles::-webkit-scrollbar{display:none}
+  #styles button{flex:0 0 auto}
+  #slot,#q{flex:1 1 40%;min-width:0}
+  #count{width:100%;margin:0}
+  main{grid-template-columns:1fr;gap:12px;padding:12px}
+  .card{padding:10px}
+}
 footer{color:var(--dim);font-size:12px;text-align:center;padding:10px 20px 40px}
 </style></head><body>
 
 <section class="intro">
-  <img src="banner.jpg" alt="PhoenixGrade eating simulation banner with six AI-generated photos of home-cooked meals" width="1280" height="420">
+  <picture><source media="(max-width: 640px)" srcset="banner-mobile.jpg" width="720" height="980"><img src="banner.jpg" alt="PhoenixGrade eating simulation banner with six AI-generated photos of home-cooked meals" width="1280" height="420"></picture>
   <h1>681 PhoenixGrade recipes</h1>
   <p>PhoenixGrade means good, normal home cooking: the kind of food people actually make on a weeknight, not chef food. A local language model wrote these recipes for 10 eating styles, every ingredient was matched to a USDA food with <a href="https://github.com/Nutriterm/nutriterm">Nutriterm</a>, and 100 simulated people ate from them for a year.</p>
   <p class="ai"><b>Everything here is AI-generated and not test-cooked ...yet.</b> Recipes by gemma4:12b, photos by FLUX.1-schnell, all on one RTX 4070 Ti. Nutrition is per serving, from USDA data.</p>
