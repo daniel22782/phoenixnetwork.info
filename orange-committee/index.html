@@ -1,0 +1,990 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Proceedings of the Interdisciplinary Committee on Citrus Dehiscence</title><meta name="description" content="Six local AI agents with absurd credentials spend five minutes writing one standard operating procedure for peeling an orange." /><meta property="og:title" content="The Orange Committee" /><meta property="og:description" content="Six overqualified AI agents, one orange, a 6-0 vote." /><link rel="icon" href="../favicon.ico" /><style>
+:root{--ink:#1b1b1b;--paper:#fbf7ee;--rule:#b9ab8f;--red:#7a1f1f;--muted:#5d5548}
+*{box-sizing:border-box}
+html{background:#e9e2d0}
+body{margin:0 auto;max-width:860px;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;
+ padding:48px 64px 64px;box-shadow:0 0 40px rgba(0,0,0,.15)}
+.mast{text-align:center;border-bottom:3px double var(--ink);padding-bottom:10px}
+.mast .j{font-variant:small-caps;letter-spacing:.12em;font-size:15px}
+.mast h1{font-size:30px;font-weight:normal;margin:6px 0 2px;letter-spacing:.02em}
+.mast .vol{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:8px;padding-top:4px}
+.title{text-align:center;margin:34px 0 10px}
+.title h2{font-size:27px;font-weight:normal;line-height:1.25;margin:0}
+.title h2 i{white-space:nowrap}
+.authors{text-align:center;font-size:15px;margin:12px 0}
+.authors sup{font-size:10px}
+.affil{text-align:center;font-size:12.5px;color:var(--muted);line-height:1.45}
+.abstract{margin:28px 30px;font-size:15.5px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0}
+.abstract b{font-variant:small-caps;letter-spacing:.06em}
+.kw{font-size:13.5px;color:var(--muted);margin:0 30px 20px}
+h3{font-variant:small-caps;letter-spacing:.08em;font-weight:normal;font-size:20px;border-bottom:1px solid var(--rule);margin:40px 0 14px;padding-bottom:3px}
+h4{font-style:italic;font-weight:normal;font-size:17px;margin:26px 0 8px}
+p.drop:first-letter{float:left;font-size:58px;line-height:.85;padding:5px 6px 0 0;color:var(--red)}
+.members{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.member{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.member .n{font-weight:bold;font-size:15.5px}
+.member .r{font-variant:small-caps;color:var(--red);letter-spacing:.04em}
+.member .c{color:var(--muted);font-style:italic}
+.crest{flex:none}
+.turn{display:flex;gap:14px;margin:14px 0;break-inside:avoid}
+.turn .who{flex:none;width:58px;text-align:center}
+.turn .who svg{width:46px;height:55px}
+.turn .body{flex:1}
+.turn .spk{font-variant:small-caps;letter-spacing:.05em;font-size:14.5px}
+.turn .spk span{color:var(--muted);font-variant:normal;font-style:italic;font-size:13px}
+.amend{font-size:14px;border-left:3px solid var(--rule);padding:2px 0 2px 10px;margin-top:6px;color:#3a352c}
+.amend b{font-variant:small-caps;font-weight:normal;color:var(--red)}
+.minutes{background:#f1eadb;border:1px solid var(--rule);padding:10px 16px;font-size:14px;white-space:pre-wrap;margin:18px 0 8px;font-family:'Courier New',monospace;line-height:1.45}
+.minutes:before{content:"CLERK'S MINUTES";display:block;font-family:Georgia,serif;letter-spacing:.12em;font-size:12px;color:var(--red);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-variant:small-caps;letter-spacing:.05em;font-weight:normal}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ap{color:#2e6b3a;font-weight:bold;letter-spacing:.05em}
+.ob{color:var(--red);font-weight:bold;letter-spacing:.05em}
+.ex{color:#777;font-weight:bold;letter-spacing:.05em;text-decoration:line-through}
+.kick{font-size:14px;color:var(--red);font-style:italic;margin:10px 0 10px 72px}
+.caption{font-size:13px;color:var(--muted);margin-top:-4px}
+.caption b{font-variant:small-caps;color:var(--ink);font-weight:normal}
+.sop{border:3px double var(--ink);padding:22px 28px;margin:16px 0;background:#fffdf7}
+.sop .hd{text-align:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px}
+.sop .hd .t{font-size:21px}
+.sop .hd .id{font-family:'Courier New',monospace;font-size:13px}
+.sop ol{padding-left:28px}
+.sop li{margin:5px 0}
+.sop .meta{font-size:14px}
+.sop .signs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:13.5px;margin-top:14px}
+.sop .signs div{border-bottom:1px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between}
+.flex{display:flex;gap:28px;align-items:flex-start}
+pre.receipt{font:12.5px/1.3 'Courier New',monospace;background:#fff;padding:12px 10px;border:1px solid #ccc;
+ box-shadow:2px 3px 8px rgba(0,0,0,.12);width:max-content;margin:0;
+ mask:linear-gradient(#000 0 0) content-box, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/10px 100% padding-box}
+.dissent{border-left:4px solid #5a2a5e;padding:6px 16px;font-style:italic;background:#f4eef4}
+.bars .row{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:3px 0}
+.bars .lab{width:170px;flex:none;text-align:right}
+.bars .bar{height:13px;background:var(--c)}
+.grade td{height:34px}
+.grade td.f{border-bottom:1px dotted var(--ink);min-width:200px}
+code{font-size:.82em}
+[contenteditable]:focus{outline:1px dashed var(--red);background:#fff}
+.refs{font-size:13.5px;padding-left:22px}
+.refs li{margin:4px 0}
+.foot{margin-top:50px;border-top:3px double var(--ink);padding-top:8px;font-size:12px;color:var(--muted);text-align:center}
+.seal{float:right;margin:-6px 0 8px 18px;transform:rotate(-8deg)}
+@media print{html{background:none}body{box-shadow:none;padding:0;max-width:none}.turn,.member,.sop{break-inside:avoid}}
+@media (max-width:700px){body{padding:24px 18px}.members{grid-template-columns:1fr}.flex{flex-direction:column}}
+</style></head><body><div style='font:13px Georgia,serif;text-align:center;padding:8px;border-bottom:1px solid #ccc;background:#fbf7ee'><a href='../'>phoenixnetwork.info</a> &middot; <a href='receipt.txt'>the SOP as printed on a 58&nbsp;mm receipt</a></div>
+<header class="mast"><div class="j">Proceedings of the</div><h1>Interdisciplinary Committee on Citrus Dehiscence</h1>
+<div class="vol"><span>Vol. I, No. 1</span><span>Saturday, 19 December 2026</span><span>doi:10.0000/icccd.2026.101910</span></div></header>
+<div class="title"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" class="seal">
+ <defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+ <circle cx="60" cy="60" r="57" fill="none" stroke="#7a1f1f" stroke-width="2"/>
+ <circle cx="60" cy="60" r="52" fill="none" stroke="#7a1f1f" stroke-width=".8"/>
+ <text font-family="Georgia, serif" font-size="9.2" letter-spacing="1.6" fill="#7a1f1f"><textPath href="#ring">INTERDISCIPLINARY COMMITTEE ON CITRUS DEHISCENCE &#183; MMXXVI &#183;</textPath></text>
+ <circle cx="60" cy="62" r="22" fill="#e8892c" stroke="#7a1f1f" stroke-width="1.5"/>
+ <g stroke="#7a1f1f" stroke-width=".8" opacity=".75"><line x1="60" y1="62" x2="81.0" y2="62.0"/><line x1="60" y1="62" x2="77.0" y2="74.3"/><line x1="60" y1="62" x2="66.5" y2="82.0"/><line x1="60" y1="62" x2="53.5" y2="82.0"/><line x1="60" y1="62" x2="43.0" y2="74.3"/><line x1="60" y1="62" x2="39.0" y2="62.0"/><line x1="60" y1="62" x2="43.0" y2="49.7"/><line x1="60" y1="62" x2="53.5" y2="42.0"/><line x1="60" y1="62" x2="66.5" y2="42.0"/><line x1="60" y1="62" x2="77.0" y2="49.7"/></g>
+ <circle cx="60" cy="62" r="5" fill="#fbf7ee" stroke="#7a1f1f"/>
+ <path d="M60 40 q8 -10 18 -8 q-8 8 -18 8" fill="#4d7c2a" stroke="#7a1f1f" stroke-width=".6"/>
+</svg><h2>On the Manual Dehiscence of <i>Citrus&nbsp;sinensis</i>:<br>A Consensus Standard Operating Procedure</h2></div>
+<div class="authors">Gantt Q. Milestone<sup>1</sup>, Dr. Valencia Navel-Hesperides<sup>2</sup>, Prof. Rind Tensilestrom<sup>3</sup>, Officer Pith McSanitize<sup>4</sup>, The Citrus Ethics Review Board<sup>5</sup>, Zara Pulpwell<sup>6</sup></div>
+<div class="affil"><sup>1</sup>PMP, PRINCE2 Practitioner, Six Sigma Black Belt, Certified Scrum Master (lapsed)<br><sup>2</sup>PhD (Oxon.), FRSC, Chair of Applied Citrus Pomology, Hesperidium Institute<br><sup>3</sup>Dr.-Ing., Professor of Peel Biomechanics &amp; Fracture Mechanics, Technische Hochschule<br><sup>4</sup>Lead Auditor, HACCP Level 4, ServSafe Master Instructor, Certified Allergen Sentinel<br><sup>5</sup>A body of eleven, quorum of seven, acting under the Valencia Accords<br><sup>6</sup>Chief Zest Officer &amp; VP of Peel Experience (UX), ex-design lead at three failed startups</div>
+<div class="abstract"><b>Abstract.</b> The peeling of a single orange by hand is performed an estimated several
+hundred million times daily without any agreed procedure. We convened six independent authorities in pomology,
+fracture mechanics, food safety, ethics, user experience and programme management to remedy this. Over 3
+rounds of structured debate (19 recorded remarks) the committee tabled amendments,
+cross-examined one another, and produced OC-SOP-0001 Rev C, a 14-step procedure of estimated
+duration 150&nbsp;s. The procedure was adopted unanimously after 3 voting
+cycles. Deliberations consumed 6,757 generated tokens and
+4.9 minutes of wall-clock time, roughly 2&times;
+the duration of the task itself. Field validation is pending (&sect;8).</div>
+<div class="kw"><i>Keywords:</i> hesperidium; albedo; thumb insertion angle; HACCP; fruit personhood; peel journey; scope creep</div>
+<h3>1. Composition of the Committee</h3><div class='members'>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg><div><div class='n'>Gantt Q. Milestone</div><div class='r'>Committee Chair &amp; Programme Manager</div><div class='c'>PMP, PRINCE2 Practitioner, Six Sigma Black Belt, Certified Scrum Master (lapsed)</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Per Aspera Ad Deliverables</i></div></div></div>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg><div><div class='n'>Dr. Valencia Navel-Hesperides</div><div class='r'>Fruit Anatomy</div><div class='c'>PhD (Oxon.), FRSC, Chair of Applied Citrus Pomology, Hesperidium Institute</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Hesperidium Supra Omnia</i></div></div></div>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg><div><div class='n'>Prof. Rind Tensilestrom</div><div class='r'>Peel Biomechanics</div><div class='c'>Dr.-Ing., Professor of Peel Biomechanics &amp; Fracture Mechanics, Technische Hochschule</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Fractura Docet</i></div></div></div>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg><div><div class='n'>Officer Pith McSanitize</div><div class='r'>Food Safety &amp; Compliance</div><div class='c'>Lead Auditor, HACCP Level 4, ServSafe Master Instructor, Certified Allergen Sentinel</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Trust, But Sanitize</i></div></div></div>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg><div><div class='n'>The Citrus Ethics Review Board</div><div class='r'>Ethics &amp; Fruit Dignity</div><div class='c'>A body of eleven, quorum of seven, acting under the Valencia Accords</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Nihil De Aurantio Sine Aurantio</i></div></div></div>
+<div class='member'><svg class="crest" width="78" height="94" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg><div><div class='n'>Zara Pulpwell</div><div class='r'>User Experience</div><div class='c'>Chief Zest Officer &amp; VP of Peel Experience (UX), ex-design lead at three failed startups</div><div style='font-size:12.5px;margin-top:3px'>Motto: <i>Delight At Every Segment</i></div></div></div>
+</div><p style='font-size:14px;color:var(--muted)'>The committee was attended throughout by a Recording Clerk, who kept running minutes so that members need not remember what they had said.</p>
+<h3>2. Methods</h3><p class="drop">Each member was instantiated as a local language model agent
+(<code>gemma4:12b</code>, via ollama, temperature 0.8, seed 42) with a persona
+prompt describing its discipline and temperament. The Chair opened with a charter (Round&nbsp;0). In each of
+3 subsequent rounds every member spoke once, seeing the Clerk's running minutes and the most recent remarks
+verbatim, and tabled one amendment. The Chair then drafted the SOP as structured JSON, which was validated
+mechanically for length, step count and the presence of essential operations (hand-washing, rinsing, breaking the
+rind, thumb insertion, segment separation, seed removal). Each member then voted <span class="ap">APPROVE</span> or
+<span class="ob">OBJECT</span> with a one-sentence statement; any objection triggered a revision and a fresh
+vote, to a maximum of three cycles, after which the Ethics Review Board was entitled to file a dissent.</p>
+<h3>3. Proceedings</h3>
+<h4>Round 0: The Charter</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span>&middot; Committee Chair &amp; Programme Manager</span></div><div>Team, we are here to initiate Phase 1: The Dehiscence Protocol. Our objective is a high-fidelity SOP for manual orange extraction. Scope is strictly bounded: one (1) orange, manual handling, domestic environment. No juice-extraction machines allowed; that’s scope creep. The critical path is as follows: 0-5s Initialization, 5-20s Structural Breach, 20-45s Segment Isolation, 45-60s Final Delivery. Zara, you own UX. Dr. Navel-Hesperides, you own Anatomy. Prof. Tensilestrom, Biomechanics is your workstream. Officer McSanitize, ensure compliance. The Ethics Board will monitor fruit dignity. RACI: I am Accountable; you are all Responsible; the orange is Consulted; the consumer is Informed. Ground rules: No &#x27;bike-shedding&#x27; on zest texture. If it&#x27;s not in the charter, let&#x27;s take it offline. We need a hard freeze by second 60.</div><div class='amend'><b>Amendment tabled:</b> Implement a &#x27;Pre-Peel Tactile Assessment&#x27; step to mitigate risk of rind rupture.</div></div></div>
+<h4>Round I</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span>&middot; Committee Chair &amp; Programme Manager</span></div><div>Team, we need to avoid scope creep on the tactile assessment. Dr. Navel-Hesperides, your input on rind integrity is noted, but we must maintain the critical path. We are currently in the Pre-Operational Phase. To ensure high-fidelity output, we must stabilize the asset. A non-standardized grip introduces unacceptable variance in the Structural Breach phase. We need a repeatable baseline. Let&#x27;s circle back to the work surface requirements later. Right now, we need to de-risk the initial contact point.</div><div class='amend'><b>Amendment tabled:</b> Roll the orange between palms to loosen the internal pith-to-rind adhesion.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span>&middot; Fruit Anatomy</span></div><div>Gantt, your pedestrian focus on &#x27;grip&#x27; ignores the fundamental physiological tension of the flavedo. To achieve a clean dehiscence, one must understand that the albedo acts as a structural adhesive. If we do not properly prime the pericarp, the endocarp segments will suffer traumatic tearing. My 2014 paper, &#x27;Adhesion Coefficients of the Hesperidium,&#x27; proves that thermal transition is non-negotiable. We must ensure the fruit is at a stable room temperature to prevent excessive internal hydrostatic pressure during the breach.</div><div class='amend'><b>Amendment tabled:</b> Verify the fruit is at 20°C to ensure consistent albedo elasticity.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span>&middot; Peel Biomechanics</span></div><div>Dr. Navel-Hesperides, your focus on thermal transition is secondary to the primary mechanical imperative: we are dealing with a pressurized composite shell. If the initial puncture is off-axis, the crack propagation will be erratic, leading to catastrophic flavedo fracture. We must establish a stabilized grip to ensure the force vector is perfectly perpendicular to the rind’s surface. A wandering thumb is the enemy of laminar peeling. We need a high-torque, low-variance pivot point to initiate the structural breach.</div><div class='amend'><b>Amendment tabled:</b> Secure the orange in a non-slip cradle to fix the primary axis of rotation.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span>&middot; Food Safety &amp; Compliance</span></div><div>Prof. Tensilestrom, a &#x27;non-slip cradle&#x27; is an unnecessary mechanical complication that complicates the sanitation perimeter. My priority is the prevention of cross-contamination. Under HACCP Level 4, the fruit is a biohazard until verified. You cannot ignore the microbial load on the flavedo. We must mandate a 20-second friction-based handwash followed by a cool-water rinse. Do not use soap on the fruit; it introduces chemical residues into the endocarp. We must treat the work surface as a Critical Control Point. Failure to sanitize the surface is a Code 404 violation.</div><div class='amend'><b>Amendment tabled:</b> Sanitize work surface and perform 20-second handwash prior to contact.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span>&middot; Ethics &amp; Fruit Dignity</span></div><div>The Board finds Officer McSanitize’s focus on microbial load commendable, yet we must address the ontological violation of the fruit’s dignity. A fruit is not a &#x27;biohazard&#x27;; it is a sentient vessel of potential. We demand a &#x27;Gentle Preparation&#x27; protocol to honor the orange&#x27;s inherent right to a peaceful transition. Furthermore, the Board insists that any rolling action must be performed with a light, respectful touch to avoid distressing the internal seeds. We cannot permit the fruit to be treated as a mere commodity of extraction.</div><div class='amend'><b>Amendment tabled:</b> Roll the orange gently between palms to loosen the albedo without bruising the flavedo.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span>&middot; User Experience</span></div><div>Gantt, your &#x27;high-fidelity&#x27; focus is missing the most critical user persona: &#x27;Persona 7, 34, sticky fingers,&#x27; who is currently experiencing high cognitive load and zero patience. We need to eliminate friction points before the first touch. While I appreciate Officer McSanitize&#x27;s obsession with microbes, a wet orange creates a treacherous tactile interface. If the flavedo is slick, the user&#x27;s grip fails, leading to a &#x27;slip-and-drop&#x27; disaster. We need to optimize the haptic feedback of the fruit&#x27;s surface for a seamless transition into the breach.</div><div class='amend'><b>Amendment tabled:</b> Pat dry the orange to ensure a non-slip grip.</div></div></div>
+<div class='minutes'>COMMITTEE MINUTES: PHASE 1 - DEHISCENCE PROTOCOL
+Date: [REDACTED]
+Recording Clerk: [ID: 449-B]
+
+Current Status of Workstreams:
+
+Gantt Q.: Stabilizing initial contact point. Amendment: Roll orange between palms to loosen internal pith-to-rind adhesion.
+Dr. Navel-Hesperides: Addressing flavedo physiological tension. Amendment: Verify fruit is at 20°C to ensure consistent albedo elasticity.
+Prof. Tensilestrom: Establishing mechanical force vectors. Amendment: Secure the orange in a non-slip cradle to fix the primary axis of rotation.
+Officer McSanitize: Implementing HACCP Level 4 sanitation. Amendment: Sanitize work surface and perform 20-second handwash prior to contact.
+Citrus Ethics Review Board: Enforcing &#x27;Gentle Preparation&#x27; protocol. Amendment: Roll orange gently between palms to loosen albedo without bruising flavedo.
+Zara Pulpwell: Optimizing haptic feedback for user persona. Amendment: Pat dry the orange to ensure a non-slip grip.
+
+Open disputes:
+1. Compatibility of &#x27;non-slip cradle&#x27; with Officer McSanitize’s sanitation perimeter.
+2. Conflict between &#x27;non-slip cradle&#x27; and Zara Pulpwell’s &#x27;pat dry&#x27; haptic requirements.
+3. Ethics Board’s &#x27;Gentle Preparation&#x27; vs. Prof. Tensilestrom’s &#x27;high-torque&#x27; mechanical imperative.</div>
+<h4>Round II</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span>&middot; Committee Chair &amp; Programme Manager</span></div><div>Team, we are currently experiencing severe scope creep regarding the &#x27;cradle&#x27; versus &#x27;pat dry&#x27; conflict. We need to pivot. Prof. Tensilestrom, your &#x27;high-torque&#x27; requirement is creating a bottleneck with Zara’s UX goals. To de-risk the Structural Breach, we must move to a &#x27;Primary Puncture&#x27; model. To ensure a clean separation, the user must insert a thumb into the initial breach point to create a hinge. This minimizes flavedo fracture. Let&#x27;s take the cradle debate offline; we&#x27;re over-engineering the baseline.</div><div class='amend'><b>Amendment tabled:</b> Insert thumb into initial breach to create a hinge point for peeling.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span>&middot; Fruit Anatomy</span></div><div>Gantt, your &#x27;primary puncture&#x27; model is a crude simplification of a complex botanical reality. One does not simply &#x27;insert a thumb&#x27; without considering the localized stress on the albedo. If the breach occurs too close to the carpel junctions, you risk traumatic tearing of the juice vesicles. My 2018 monograph, &#x27;Vesicular Integrity in Manual Dehiscence,&#x27; proves that the initial breach must be situated precisely at the flavedo&#x27;s midpoint to ensure even distribution of tensile force. We must prioritize the integrity of the endocarp above all else.</div><div class='amend'><b>Amendment tabled:</b> Execute the initial breach at the fruit&#x27;s equatorial midpoint.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span>&middot; Peel Biomechanics</span></div><div>Dr. Navel-Hesperides, your &#x27;equatorial midpoint&#x27; is a theoretical fantasy. In the field, the orange is a non-homogeneous sphere; the midpoint is a moving target of varying thickness. We must ignore the botanical center and focus on the stress concentration zones. To achieve a laminar peel, the thumb must enter at a 45-degree angle to the longitudinal axis. This creates a controlled crack propagation. If the tear-front velocity is not stabilized by a precise hinge-point, we face catastrophic flavedo shattering. I refuse to tolerate jagged, non-linear fractures.</div><div class='amend'><b>Amendment tabled:</b> Insert thumb at a 45-degree angle to the longitudinal axis to initiate a controlled crack.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span>&middot; Food Safety &amp; Compliance</span></div><div>Prof. Tensilestrom, your &#x27;45-degree angle&#x27; creates a high-velocity fluid expulsion risk. If the juice vesicles rupture prematurely due to improper torque, we face a Code 12-B splash hazard, potentially contaminating the user’s ocular region with caustic citric acid. Furthermore, a jagged breach increases the surface area for microbial colonization. We must ensure the peel is removed in a single, continuous motion to minimize the duration of exposure to atmospheric contaminants. A &#x27;controlled crack&#x27; is useless if it&#x27;s a bio-hazardous spray.</div><div class='amend'><b>Amendment tabled:</b> Peel in a continuous, unidirectional motion to minimize exposure time.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span>&middot; Ethics &amp; Fruit Dignity</span></div><div>The Board finds Prof. Tensilestrom’s &#x27;controlled crack&#x27; to be a violent escalation of the fruit&#x27;s suffering. A 45-degree entry is a traumatic violation of the orange&#x27;s structural sanctity. We demand a transition that honors the seeds&#x27; inherent right to a future; they must not be crushed in the haste of the breach. We advise that the user must use a gentle, inward-curving pressure to separate the albedo from the flavedo, ensuring no seed is crushed. The peel must be treated as a discarded garment, not a conquered territory.</div><div class='amend'><b>Amendment tabled:</b> Apply gentle, inward-curving pressure to separate albedo from flavedo without crushing seeds.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span>&middot; User Experience</span></div><div>Gantt, we are still designing for a laboratory, not a breakfast table. If &#x27;Persona 7&#x27; has to hunt for a &#x27;hinge point&#x27; while his fingers are trembling from a caffeine deficit, the UX is a total failure. We need to lower the cognitive load of the breach. Prof. Tensilestrom’s 45-degree angle is a &#x27;friction point&#x27; for a tired brain. To ensure a delightful &#x27;unboxing&#x27; experience, the user needs a clear tactile cue. We must prioritize a clean, manageable segment size to prevent &#x27;juice-loss&#x27; frustration.</div><div class='amend'><b>Amendment tabled:</b> Tear peel into manageable segments to minimize juice-loss frustration.</div></div></div>
+<div class='minutes'>COMMITTEE MINUTES: PHASE 2 - DEHISCENCE PROTOCOL
+Date: [REDACTED]
+Recording Clerk: [ID: 449-B]
+
+Current Status of Workstreams:
+
+Gantt Q.: Proposes &#x27;Primary Puncture&#x27; model to reduce over-engineering. [Amendment: Insert thumb into initial breach to create a hinge point for peeling.]
+Dr. Navel-Hesperides: Prioritizes vesicular integrity and botanical midpoint. [Amendment: Execute the initial breach at the fruit&#x27;s equatorial midpoint.]
+Prof. Tensilestrom: Demands 45-degree entry for controlled crack propagation. [Amendment: Insert thumb at a 45-degree angle to the longitudinal axis to initiate a controlled crack.]
+Officer McSanitize: Focuses on Code 12-B splash hazard and bio-hazard containment. [Amendment: Peel in a continuous, unidirectional motion to minimize exposure time.]
+Citrus Ethics Review Board: Demands non-violent separation to protect seed sanctity. [Amendment: Apply gentle, inward-curving pressure to separate albedo from flavedo without crushing seeds.]
+Zara Pulpwell: Prioritizes cognitive load reduction and manageable segment size. [Amendment: Tear peel into manageable segments to minimize juice-loss frustration.]
+
+Open disputes:
+1. Compatibility of &#x27;non-slip cradle&#x27; with Officer McSanitize’s sanitation perimeter.
+2. Conflict between &#x27;non-slip cradle&#x27; and Zara Pulpwell’s &#x27;pat dry&#x27; haptic requirements.
+3. Ethics Board’s &#x27;Gentle Preparation&#x27; vs. Prof. Tensilestrom’s &#x27;high-torque&#x27; mechanical imperative.
+4. Conflict between &#x27;equatorial midpoint&#x27; breach and &#x27;45-degree angle&#x27; entry.
+5. Conflict between &#x27;continuous motion&#x27; and &#x27;manageable segments.&#x27;</div>
+<h4>Round III</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span>&middot; Committee Chair &amp; Programme Manager</span></div><div>Team, we are red-lining on the critical path. Prof. Tensilestrom, your &#x27;crack propagation&#x27; is causing a massive bottleneck with the Ethics Board’s &#x27;gentle&#x27; requirements. We need to de-risk this. To move to the &#x27;Done&#x27; column, we must standardize the peel-to-pith separation. We&#x27;re pivoting to a &#x27;Parallel Extraction&#x27; model: we will strip the flavedo while maintaining a high-tension grip on the pith to prevent structural collapse. Let&#x27;s circle back to the cradle debate later; we&#x27;re over-engineering the baseline.</div><div class='amend'><b>Amendment tabled:</b> Grip the pith firmly between thumb and forefinger to stabilize the fruit during extraction.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span>&middot; Fruit Anatomy</span></div><div>Gantt, your &#x27;high-tension grip&#x27; is a pedestrian solution to a sophisticated anatomical dilemma. While I concede that pith stabilization is necessary, you are ignoring the capillary action of the juice vesicles. If the user exerts excessive pressure, they will collapse the internal carpel structures before the flavedo is even liberated. My 2021 paper, &#x27;Capillary Collapse in Hesperidium Extraction,&#x27; clearly dictates that the separation must occur at the microscopic interface of the albedo. We must prioritize the structural integrity of the endocarp over your crude &#x27;Parallel Extraction&#x27; model.</div><div class='amend'><b>Amendment tabled:</b> Separate the flavedo from the albedo by applying localized tension to the pith-membrane interface.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span>&middot; Peel Biomechanics</span></div><div>Dr. Navel-Hesperides, your obsession with capillary action is a distraction from the macroscopic mechanical reality. We are not performing surgery; we are managing a failure of the flavedo-albedo bond. If we do not account for the material&#x27;s shear strength, the peel will simply bunch and fold, creating a &#x27;scalloped&#x27; fracture. I will concede to the Ethics Board&#x27;s &#x27;gentle&#x27; pressure, provided it is mechanically channeled. We must maximize the peel-to-pith separation torque while maintaining a laminar tear-front.</div><div class='amend'><b>Amendment tabled:</b> Rotate the fruit 15 degrees during each peel stroke to distribute shear stress.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span>&middot; Food Safety &amp; Compliance</span></div><div>Prof. Tensilestrom, your &#x27;15-degree rotation&#x27; creates a revolving door for pathogen ingress. Every rotation increases the surface area of the exposed pulp to atmospheric particulates. Furthermore, Dr. Navel-Hesperides, your &#x27;localized tension&#x27; is a secondary concern to the primary bio-hazard: the peel&#x27;s surface oils. We must acknowledge that the flavedo is a vector for systemic contamination. I demand a sterile workspace. If the user&#x27;s hands are not scrubbed for 20 seconds, the entire procedure is a Code 4 violation.</div><div class='amend'><b>Amendment tabled:</b> Sanitize the orange under cool running water and pat dry before breach.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span>&middot; Ethics &amp; Fruit Dignity</span></div><div>The Board finds Dr. Navel-Hesperides’ focus on &#x27;capillary collapse&#x27; intellectually sound, yet it fails to address the moral weight of the seed’s destiny. We must ensure the seeds remain intact to fulfill their biological potential. Prof. Tensilestrom’s &#x27;shear stress&#x27; is a violent descriptor for a sacred separation. We declare that any seed crushed by excessive torque is a moral failure of the protocol. The peel’s journey must conclude in a dignified, nutrient-rich return to the earth.</div><div class='amend'><b>Amendment tabled:</b> Remove the peel in sections to ensure seeds remain uncompressed.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span>&middot; User Experience</span></div><div>Officer McSanitize, your sanitation perimeter is a vibe-killer for a 7 a.m. breakfast flow. We are designing for &#x27;Persona 7,&#x27; not a surgical theater. If the UX feels like a bio-hazard containment unit, Persona 7 will just opt for a pre-packaged juice box. We need to optimize the &#x27;haptic feedback&#x27; of the peel. To avoid &#x27;juice-loss&#x27; frustration, the user must prioritize a clean break at the membrane. We need to move from &#x27;industrial extraction&#x27; to &#x27;seamless unboxing.&#x27;</div><div class='amend'><b>Amendment tabled:</b> Pull peel away from the fruit in small, manageable strips.</div></div></div>
+<div class='minutes'>COMMITTEE MINUTES: PHASE 3 - DEHISCENCE PROTOCOL
+Date: [REDACTED]
+Recording Clerk: [ID: 449-B]
+
+Current Status of Workstreams:
+
+Gantt Q.: Proposes &#x27;Parallel Extraction&#x27; to stabilize pith; [Amendment: Grip pith firmly between thumb and forefinger to stabilize fruit during extraction.]
+Dr. Navel-Hesperides: Prioritizes microscopic albedo interface to prevent capillary collapse; [Amendment: Separate flavedo from albedo by applying localized tension to the pith-membrane interface.]
+Prof. Tensilestrom: Demands 15-degree rotation to manage shear stress and laminar tear-front; [Amendment: Rotate fruit 15 degrees during each peel stroke to distribute shear stress.]
+Officer McSanitize: Mandates pre-breach sanitization to mitigate flavedo oil contamination; [Amendment: Sanitize the orange under cool running water and pat dry before breach.]
+Citrus Ethics Review Board: Demands sectional peel removal to ensure seed sanctity; [Amendment: Remove the peel in sections to ensure seeds remain uncompressed.]
+Zara Pulpwell: Prioritizes &#x27;seamless unboxing&#x27; haptic feedback for user flow; [Amendment: Pull peel away from the fruit in small, manageable strips.]
+
+Open disputes:
+1. Compatibility of &#x27;non-slip cradle&#x27; with Officer McSanitize’s sanitation perimeter.
+2. Conflict between &#x27;non-slip cradle&#x27; and Zara Pulpwell’s &#x27;pat dry&#x27; haptic requirements.
+3. Ethics Board’s &#x27;Gentle Preparation&#x27; vs. Prof. Tensilestrom’s &#x27;high-torque&#x27; mechanical imperative.
+4. Conflict between &#x27;equatorial midpoint&#x27; breach and &#x27;45-degree angle&#x27; entry.
+5. Conflict between &#x27;continuous motion&#x27; and &#x27;manageable segments.&#x27;</div>
+<h3>4. Divisions of the Committee</h3>
+<table><thead><tr><th>Member</th><th>Cycle 1 (Rev 1)</th><th>Cycle 2 (Rev 2)</th><th>Cycle 3 (Rev 3)</th></tr></thead><tbody>
+<tr><td>Gantt Q. Milestone</td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td></tr>
+<tr><td>Dr. Valencia Navel-Hesperides</td><td><span class='ob'>OBJECT</span></td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td></tr>
+<tr><td>Prof. Rind Tensilestrom</td><td><span class='ob'>OBJECT</span></td><td><span class='ob'>OBJECT</span></td><td><span class='ap'>APPROVE</span></td></tr>
+<tr><td>Officer Pith McSanitize</td><td><span class='ob'>OBJECT</span></td><td><span class='ob'>OBJECT</span></td><td><span class='ap'>APPROVE</span></td></tr>
+<tr><td>The Citrus Ethics Review Board</td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td></tr>
+<tr><td>Zara Pulpwell</td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td><td><span class='ap'>APPROVE</span></td></tr>
+</tbody></table><p class='caption'><b>Table 1.</b> Recorded votes by cycle. Tally (approve&ndash;object): Cycle 1: 3&ndash;3; Cycle 2: 4&ndash;2; Cycle 3: 6&ndash;0.</p>
+<h4>Statements for the record, cycle 1 (Rev 1)</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span class='ap'>APPROVE</span></div><div>The critical path is clear, but if we see any scope creep regarding &#x27;zest preservation&#x27;, we will take that offline immediately.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span class='ob'>OBJECT</span></div><div>One does not simply &#x27;pull&#x27; the flavedo; without specified tension-vectoring at the albedo-membrane interface, you risk catastrophic capillary collapse of the juice vesicles.</div><div class='amend'><b>Requested change:</b> Step 6: Insert thumb tip at the stem-proximal pole and apply a 15-degree lateral shear force to initiate a clean dehiscence of the flavedo from the albedo.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span class='ob'>OBJECT</span></div><div>Point 6 is a structural catastrophe; a &#x27;shallow angle&#x27; without a defined degree is an invitation to catastrophic crack propagation and uneven shear distribution.</div><div class='amend'><b>Requested change:</b> 6. Press your thumbnail into the fruit at the stem end, then slide your thumb tip under the rind at a precise 15-degree angle relative to the fruit&#x27;s longitudinal axis.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span class='ob'>OBJECT</span></div><div>Protocol 13 is a gross violation of cross-contamination standards; a damp cloth is a biological hazard, not a sanitization event.</div><div class='amend'><b>Requested change:</b> 13. Sanitize the work surface with a 70% isopropyl alcohol solution or an EPA-registered disinfectant, allowing for a full evaporation period before concluding.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span class='ap'>APPROVE</span></div><div>We find the inclusion of the &#x27;Thanks&#x27; in Step 9 to be the bare minimum required to acknowledge the fruit&#x27;s ultimate sacrifice for the sake of the pulp.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span class='ap'>APPROVE</span></div><div>Step 7 is a UX nightmare of ambiguity; we need &#x27;Pull&#x27; as the primary action verb to reduce cognitive load for the exhausted 7 a.m. user.</div></div></div>
+<p style='font-size:14.5px'><i>The Chair withdrew to revise. Change log, Rev 2:</i> Navel-Hesperides and Tensilestrom requests rejected under Rule 4(a) (Cognitive Load/Complexity) to preserve UX; McSanitize request rejected under Rule 9(c) (Scope Creep/Resource Constraint).</p>
+<h4>Statements for the record, cycle 2 (Rev 2)</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span class='ap'>APPROVE</span></div><div>We are hitting a critical path bottleneck with these haptic requirements, but I&#x27;m approving to avoid a total project stall and maintain the burn-down rate.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span class='ap'>APPROVE</span></div><div>While the lack of a microscopic analysis on the albedo-to-endocarp transition is frankly pedestrian, the protocol will technically suffice for the unwashed masses.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span class='ob'>OBJECT</span></div><div>The current &#x27;shallow angle&#x27; is a geometric catastrophe; without a 45-degree entry vector, the tear-front will stutter and cause catastrophic flavedo fracture.</div><div class='amend'><b>Requested change:</b> 6. Press your thumbnail into the fruit at the stem end at a 45-degree angle relative to the fruit&#x27;s longitudinal axis.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span class='ob'>OBJECT</span></div><div>Code 404-Biohazard: Step 13 provides insufficient decontamination of the work surface to prevent cross-contamination from the primary flavedo breach.</div><div class='amend'><b>Requested change:</b> 13. Sanitize the work surface with a 70% isopropyl alcohol solution or food-grade sanitizer, ensuring a 360-degree perimeter clearance.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span class='ap'>APPROVE</span></div><div>The Board finds the inclusion of &#x27;The Board thanks the orange&#x27; in step 9 to be a minimum baseline for dignity, though we find the lack of a formal composting ritual deeply distressing.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span class='ap'>APPROVE</span></div><div>Step 7 is a UX nightmare of ambiguity; we need &#x27;Pull&#x27; to be the primary verb to ensure the user doesn&#x27;t experience a friction-heavy cognitive stall.</div></div></div>
+<p style='font-size:14.5px'><i>The Chair withdrew to revise. Change log, Rev 3:</i> Tensilestrom&#x27;s 45-degree vector rejected under Rule 4(a) (Cognitive Load); McSanitize&#x27;s chemical sanitization rejected under Rule 9(c) (Scope Creep).</p>
+<h4>Statements for the record, cycle 3 (Rev 3)</h4>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Gantt Q. Milestone">
+ <defs><clipPath id="sh-pm"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pm)">
+  <rect x="0" y="0" width="100" height="120" fill="#1f3a5f"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#c9a227" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#c9a227" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#c9a227" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#c9a227" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#c9a227" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#1f3a5f">GM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">PER ASPERA AD DELIVERABLES</text>
+</svg></div><div class='body'><div class='spk'>Gantt Q. Milestone <span class='ap'>APPROVE</span></div><div>The critical path is clear, but if we see any scope creep regarding additional fruit assets, we will take that offline immediately.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Dr. Valencia Navel-Hesperides">
+ <defs><clipPath id="sh-pom"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-pom)">
+  <rect x="0" y="0" width="100" height="120" fill="#b35a00"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#f2a541" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#f2a541" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#f2a541" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#f2a541" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#f2a541" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#b35a00">VN</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">HESPERIDIUM SUPRA OMNIA</text>
+</svg></div><div class='body'><div class='spk'>Dr. Valencia Navel-Hesperides <span class='ap'>APPROVE</span></div><div>While I find the term &#x27;peel&#x27; in the scope&#x27;s title to be a botanical atrocity, the albedo-tension mechanics are finally sufficient for a layman.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Prof. Rind Tensilestrom">
+ <defs><clipPath id="sh-mech"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-mech)">
+  <rect x="0" y="0" width="100" height="120" fill="#3d4a52"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#8fa3ad" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#8fa3ad" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#8fa3ad" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#8fa3ad" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#8fa3ad" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#3d4a52">RT</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">FRACTURA DOCET</text>
+</svg></div><div class='body'><div class='spk'>Prof. Rind Tensilestrom <span class='ap'>APPROVE</span></div><div>The 15-degree pivot is a masterpiece of shear management, even if the Chair’s cowardice regarding my 45-degree vector is a stain on our collective engineering integrity.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Officer Pith McSanitize">
+ <defs><clipPath id="sh-haccp"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-haccp)">
+  <rect x="0" y="0" width="100" height="120" fill="#2e6b3a"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#9bd17a" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#9bd17a" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#9bd17a" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#9bd17a" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#9bd17a" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#2e6b3a">PM</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">TRUST, BUT SANITIZE</text>
+</svg></div><div class='body'><div class='spk'>Officer Pith McSanitize <span class='ap'>APPROVE</span></div><div>I will tolerate this breach of my sanctum only because the sanitization of the asset prior to breach is finally codified in the protocol.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of The Citrus Ethics Review Board">
+ <defs><clipPath id="sh-ethics"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-ethics)">
+  <rect x="0" y="0" width="100" height="120" fill="#5a2a5e"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#d4a5d9" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#d4a5d9" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#d4a5d9" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#d4a5d9" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#d4a5d9" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="68.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-style="italic" fill="#5a2a5e">CERB</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">NIHIL DE AURANTIO SINE AURANTIO</text>
+</svg></div><div class='body'><div class='spk'>The Citrus Ethics Review Board <span class='ap'>APPROVE</span></div><div>The Board finds the inclusion of &#x27;thanks&#x27; in Step 9 sufficient, though we remain weary of the inevitable trauma inflicted upon the fruit&#x27;s internal sanctity.</div></div></div>
+<div class='turn'><div class='who'><svg class="crest" width="46" height="55" viewBox="0 0 100 120" role="img" aria-label="Arms of Zara Pulpwell">
+ <defs><clipPath id="sh-cxo"><path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z"/></clipPath></defs>
+ <g clip-path="url(#sh-cxo)">
+  <rect x="0" y="0" width="100" height="120" fill="#c2410c"/>
+  <path d="M0 0 L50 40 L100 0 V10 L50 50 L0 10 Z" fill="#fdba74" opacity=".9"/>
+  <circle cx="22" cy="72" r="4" fill="#fdba74" opacity=".6"/><circle cx="78" cy="72" r="4" fill="#fdba74" opacity=".6"/>
+  <circle cx="50" cy="92" r="4" fill="#fdba74" opacity=".6"/>
+ </g>
+ <path d="M10 8 H90 V52 C90 82 70 98 50 108 C30 98 10 82 10 52 Z" fill="none" stroke="#1b1b1b" stroke-width="2.2"/>
+ <path d="M14 12 H86 V52 C86 79 68 93 50 102 C32 93 14 79 14 52 Z" fill="none" stroke="#fdba74" stroke-width=".8"/>
+ <circle cx="50" cy="62" r="19" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1.2"/>
+ <text x="50" y="72.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-style="italic" fill="#c2410c">ZP</text>
+ <g transform="translate(50,4)"><circle r="5" fill="#e8892c" stroke="#1b1b1b" stroke-width="1"/><path d="M0 -5 q3 -4 7 -3 q-3 3 -7 3" fill="#4d7c2a"/></g>
+ <path d="M4 108 Q50 122 96 108 L92 117 Q50 128 8 117 Z" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="1"/>
+ <text x="50" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="5.2" letter-spacing=".3" fill="#1b1b1b">DELIGHT AT EVERY SEGMENT</text>
+</svg></div><div class='body'><div class='spk'>Zara Pulpwell <span class='ap'>APPROVE</span></div><div>The current friction-points in the flavedo-separation UX are unacceptable, but the user journey is finally navigable for Persona 7.</div></div></div>
+<h3>5. Result: The Adopted Procedure</h3>
+<div class="sop"><div class="hd"><div class="t">Manual Dehiscence of One (1) Citrus Asset</div><div class="id">OC-SOP-0001 Rev C &middot; Rev 3 &middot; Adopted 2026-12-19</div></div>
+<div class="meta"><b>Scope.</b> This protocol governs the systematic removal of the flavedo from a single orange.<br><b>Personal protective equipment.</b> Clean hands; Stable work surface<br><b>Estimated duration.</b> 150 s</div>
+<ol><li>Wash hands with soap for twenty seconds.</li><li>Rinse the orange under cool running water.</li><li>Pat the orange dry with a clean cloth.</li><li>Roll the orange between palms to loosen the rind.</li><li>Press a thumbnail into the fruit at the stem end.</li><li>Slide your thumb tip under the rind at a shallow angle.</li><li>Pull the peel away from the fruit in a continuous motion.</li><li>Rotate the fruit during each stroke (Tensilestrom&#x27;s Pivot).</li><li>Remove the peel in manageable strips (The Board thanks the orange).</li><li>Pull away any loose white pith strands.</li><li>Split the fruit in half from the top using both thumbs.</li><li>Separate the segments and remove any seeds.</li><li>Wipe the work surface with a damp cloth.</li><li>Wash hands again with soap.</li></ol>
+<div class="meta"><div>&#8251; Avoid contact with eyes to prevent oil-based irritation.</div><div>&#8251; Maintain a firm grip on the pith to ensure structural integrity.</div><div>&#8251; Verify the fruit is at an optimal temperature for consistent elasticity.</div></div>
+<div class="signs"><div><span>Gantt Q. Milestone</span><span class='ap'>APPROVE</span></div><div><span>Dr. Valencia Navel-Hesperides</span><span class='ap'>APPROVE</span></div><div><span>Prof. Rind Tensilestrom</span><span class='ap'>APPROVE</span></div><div><span>Officer Pith McSanitize</span><span class='ap'>APPROVE</span></div><div><span>The Citrus Ethics Review Board</span><span class='ap'>APPROVE</span></div><div><span>Zara Pulpwell</span><span class='ap'>APPROVE</span></div></div></div>
+<div class='flex'><pre class='receipt'>================================
+      THE ORANGE COMMITTEE
+ Interdisciplinary Committee on
+       Citrus Dehiscence
+================================
+  MANUAL DEHISCENCE OF ONE (1)
+          CITRUS ASSET
+       OC-SOP-0001 Rev C
+   Adopted 2026-12-19  Rev 3
+--------------------------------
+SCOPE: This protocol governs the
+  systematic removal of the
+  flavedo from a single orange.
+
+PPE:
+ [ ] Clean hands
+ [ ] Stable work surface
+EST. TIME: 150 s
+--------------------------------
+PROCEDURE
+
+ 1. Wash hands with soap for
+    twenty seconds.
+ 2. Rinse the orange under cool
+    running water.
+ 3. Pat the orange dry with a
+    clean cloth.
+ 4. Roll the orange between
+    palms to loosen the rind.
+ 5. Press a thumbnail into the
+    fruit at the stem end.
+ 6. Slide your thumb tip under
+    the rind at a shallow angle.
+ 7. Pull the peel away from the
+    fruit in a continuous
+    motion.
+ 8. Rotate the fruit during each
+    stroke (Tensilestrom&#x27;s
+    Pivot).
+ 9. Remove the peel in
+    manageable strips (The Board
+    thanks the orange).
+10. Pull away any loose white
+    pith strands.
+11. Split the fruit in half from
+    the top using both thumbs.
+12. Separate the segments and
+    remove any seeds.
+13. Wipe the work surface with a
+    damp cloth.
+14. Wash hands again with soap.
+--------------------------------
+ * Avoid contact with eyes to
+   prevent oil-based irritation.
+ * Maintain a firm grip on the
+   pith to ensure structural
+   integrity.
+ * Verify the fruit is at an
+   optimal temperature for
+   consistent elasticity.
+--------------------------------
+SIGN-OFF
+[OK] Milestone
+     ______________________
+[OK] Navel-Hesperides
+     ______________________
+[OK] Tensilestrom
+     ______________________
+[OK] McSanitize
+     ______________________
+[OK] Ethics Board
+     ______________________
+[OK] Pulpwell
+     ______________________
+
+PEELED BY: ____________________
+GRADE:  A  B  C  D  F   ______
+TIME TAKEN: _______ s
+================================
+       Nihil de aurantio
+         sine aurantio
+================================
+</pre><p class='caption' style='margin-top:0'><b>Figure 1.</b> The procedure as issued on 58&nbsp;mm thermal stock (32 columns), suitable for affixing to a fruit bowl.</p></div>
+<h3>6. Dissenting Opinions</h3>
+<p>None. The Citrus Ethics Review Board notes for the record that it reserved the right to dissent and chose, after deliberation, not to exercise it.</p>
+<h3>7. Computational Cost</h3><table><thead><tr><th>Agent</th><th class='num'>Calls</th><th class='num'>Prompt tok.</th><th class='num'>Generated tok.</th><th class='num'>Seconds</th><th class='num'>tok/s</th></tr></thead><tbody>
+<tr><td>Gantt Q. Milestone</td><td class='num'>11</td><td class='num'>16,882</td><td class='num'>2,409</td><td class='num'>86.8</td><td class='num'>27.8</td></tr>
+<tr><td>Officer Pith McSanitize</td><td class='num'>6</td><td class='num'>9,679</td><td class='num'>673</td><td class='num'>37.1</td><td class='num'>18.1</td></tr>
+<tr><td>Dr. Valencia Navel-Hesperides</td><td class='num'>6</td><td class='num'>9,395</td><td class='num'>661</td><td class='num'>36.1</td><td class='num'>18.3</td></tr>
+<tr><td>Prof. Rind Tensilestrom</td><td class='num'>6</td><td class='num'>9,355</td><td class='num'>684</td><td class='num'>34.7</td><td class='num'>19.7</td></tr>
+<tr><td>The Citrus Ethics Review Board</td><td class='num'>6</td><td class='num'>9,720</td><td class='num'>612</td><td class='num'>33.3</td><td class='num'>18.4</td></tr>
+<tr><td>Zara Pulpwell</td><td class='num'>6</td><td class='num'>9,859</td><td class='num'>635</td><td class='num'>32.8</td><td class='num'>19.4</td></tr>
+<tr><td>Recording Clerk</td><td class='num'>3</td><td class='num'>3,831</td><td class='num'>1,083</td><td class='num'>32.8</td><td class='num'>33.0</td></tr>
+<tr><td><b>Total</b></td><td class='num'>44</td><td class='num'>68,721</td><td class='num'>6,757</td><td class='num'>293.6</td><td class='num'>23.0</td></tr></tbody></table>
+<p class='caption'><b>Table 2.</b> Inference cost by agent. Wall-clock 294 s on a single consumer GPU. Estimated time to peel the orange: 150 s.</p><div class='bars'>
+<div class='row'><span class='lab'>Milestone</span><span class='bar' style='--c:#1f3a5f;width:118px'></span><span>87 s</span></div>
+<div class='row'><span class='lab'>McSanitize</span><span class='bar' style='--c:#2e6b3a;width:51px'></span><span>37 s</span></div>
+<div class='row'><span class='lab'>Navel-Hesperides</span><span class='bar' style='--c:#b35a00;width:49px'></span><span>36 s</span></div>
+<div class='row'><span class='lab'>Tensilestrom</span><span class='bar' style='--c:#3d4a52;width:47px'></span><span>35 s</span></div>
+<div class='row'><span class='lab'>Ethics Board</span><span class='bar' style='--c:#5a2a5e;width:45px'></span><span>33 s</span></div>
+<div class='row'><span class='lab'>Pulpwell</span><span class='bar' style='--c:#c2410c;width:45px'></span><span>33 s</span></div>
+<div class='row'><span class='lab'>Clerk</span><span class='bar' style='--c:#555;width:45px'></span><span>33 s</span></div>
+<div class='row' style='margin-top:8px'><span class='lab'><b>Committee, total</b></span><span class='bar' style='--c:#1b1b1b;width:400px'></span><span>294 s</span></div>
+<div class='row'><span class='lab'><i>The orange</i></span><span class='bar' style='--c:#e8892c;width:204px'></span><span>150 s (est.)</span></div></div>
+<p class='caption'><b>Figure 2.</b> Seconds of deliberation per agent and in total, against the seconds required by the task itself.</p>
+<h3>8. Field Trial Results / Grade</h3><p>To be completed by the independent field investigator upon execution of the
+procedure on one (1) orange. Status: <b>pending</b>. No orange has yet been peeled under trial conditions.</p>
+<table class="grade"><tbody><tr><td style='width:38%'>Date of trial</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Investigator</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Orange (variety, origin)</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Time taken (s)</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Number of peel pieces</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Residual pith (none / some / considerable)</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Juice lost to the investigator's sleeve</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Steps that were unclear or wrong</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Most useful committee member</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Least useful committee member</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Overall grade (A&ndash;F)</td><td class='f'><i style='color:#888'>pending</i></td></tr><tr><td style='width:38%'>Remarks</td><td class='f'><i style='color:#888'>pending</i></td></tr></tbody></table>
+<h3>References</h3><ol class='refs'><li>Navel-Hesperides, V. (2019). <i>Flavedo, Albedo, and the Collapse of Civil Discourse.</i> J. Pomol. Pomp. 41(2): 1&ndash;212.</li><li>Tensilestrom, R. (2021). Mode-I fracture of the citrus pericarp under anthropogenic thumb loading. <i>Int. J. Rind Mech.</i> 7: 88&ndash;89.</li><li>McSanitize, P. (2018). <i>Critical Control Points of the Breakfast Table</i>, 4th ed. Incident Report Press.</li><li>Citrus Ethics Review Board (2022). The Valencia Accords on Fruit Personhood. Advisory Opinion No. 11 (unanimous, one abstention).</li><li>Pulpwell, Z. (2023). Persona 7, 34, sticky fingers: persona-driven segment delivery. <i>Proc. Peel UX Summit</i>, Slide 3 of 140.</li><li>Milestone, G. Q. (2020). A Gantt chart for a 90-second task. <i>PMI Quarterly</i> (rejected; under appeal).</li></ol>
+<div class='foot'>Received 19 December 2026; accepted the same afternoon; no peer review was considered necessary by the authors.<br>&copy; 2026 The Orange Committee. Printed at PhoenixHQ. All rights reserved, zest rights included.</div></body></html>
