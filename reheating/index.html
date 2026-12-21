@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Reheating</title>
+<meta name="claude:search" content="A playable microwave that scores its own countdown with 1980s-style synth horror music. Punch in a cook time or pick a track, press Start, and the soundtrack builds to one enormous beep. Dark red poster look with a rotating burrito, a working keypad, a door and a layer mixer. Also a synth toy, music toy or parody horror soundtrack generator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Barlow:wght@400;600&display=swap">
+<style>
+@font-face{font-family:Seg;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#4a0c12;--deep:#2c060a;--ink:#fbeedd;--shell:#e2d8c3;--edge:#a99c83;--dark:#1d1512;--hot:#ffd34d;--seg:#8df5d2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:600 16px/1.1 Barlow,system-ui,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:relative;background:linear-gradient(#6d1219,#4a0c12 62%,#2c060a 62%);overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(38px,7vw,52px)}header p{margin:0;max-width:42ch}
+.oven{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(210px,1fr);gap:14px;padding:16px;background:linear-gradient(#f2ead8,var(--shell) 12%,#cbbfa6);border-radius:14px 14px 8px 8px;box-shadow:inset 0 -6px 0 var(--edge),0 22px 0 -6px #1a0305;color:var(--dark)}
+.cav{position:relative;background:#120c0a;border-radius:8px;overflow:hidden;perspective:1100px;min-height:250px}
+.cav svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+#glow{opacity:.12;transition:opacity .4s}.lit #glow{opacity:1}
+#door{position:absolute;inset:0;transform-origin:left;transition:transform .6s;border:16px solid #2a211c;border-radius:8px;background:radial-gradient(circle,#0000 1.2px,#120c0a66 1.6px) 0 0/7px 7px}
+#door::after{content:"";position:absolute;right:-11px;top:18%;bottom:18%;width:6px;border-radius:3px;background:var(--edge)}
+.open #door{transform:rotateY(-78deg)}
+.panel{background:#2a211c;color:var(--ink);border-radius:8px;padding:12px;display:grid;gap:8px;align-content:start}
+.lcd{background:#07110e;color:var(--seg);border-radius:5px;padding:12px 12px 8px;text-align:right}
+#time{font:700 clamp(34px,5vw,44px)/1.1 Seg,ui-monospace,monospace;white-space:nowrap}
+#say{font-size:14px;min-height:42px;margin-top:6px;text-align:left}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.keys button{background:#46392f}.keys button:hover{background:#5b4b3e}.keys button:active{transform:translateY(1px)}
+#start{background:var(--hot);color:var(--dark)}#start:hover{background:#ffe07e}#stop{background:#b3202a}#stop:hover{background:#cc2f39}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#fog{position:absolute;inset:auto 0 0;height:60%;pointer-events:none;opacity:0;background:linear-gradient(#fbeedd00,#fbeeddcc)}
+@media(max-width:640px){.oven{grid-template-columns:minmax(0,1fr);padding:10px}.cav{min-height:210px}}
+</style>
+<section id="top" class="band"><div class="in">
+<header><h1>The Reheating</h1><p>Set a cook time, press Start, and wait for the beep. Turn your sound on.</p></header>
+<div class="oven" id="oven">
+<div class="cav">
+<svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A burrito turning on a plate inside the microwave">
+<defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#ffcf5c"/><stop offset="1" stop-color="#d8571f"/></linearGradient><linearGradient id="tort" x2="0" y2="1"><stop stop-color="#f6dca6"/><stop offset="1" stop-color="#c98f4e"/></linearGradient></defs>
+<g id="glow"><rect width="560" height="360" fill="url(#lg)"/><path d="M0 0H560L470 60H90Z" fill="#fff0b0" opacity=".55"/><path d="M0 360 90 262H470L560 360Z" fill="#8c2a14"/><path d="M0 0 90 60V262L0 360Z" fill="#b8431c" opacity=".6"/><path d="M560 0 470 60V262L560 360Z" fill="#96320f" opacity=".6"/></g>
+<ellipse cx="280" cy="296" rx="176" ry="34" fill="#1a0804" opacity=".5"/><ellipse cx="280" cy="284" rx="170" ry="32" fill="#d9e4dc"/><ellipse cx="280" cy="280" rx="140" ry="23" fill="#f7fbf5"/>
+<ellipse id="shade" cx="280" cy="284" rx="110" ry="14" fill="#6b3a22" opacity=".45"/>
+<g id="burrito"><rect id="body" y="196" height="86" rx="42" fill="url(#tort)"/><rect id="foil" y="193" height="92" rx="30" fill="#c3ccd0"/><path id="crease" fill="none" stroke="#7d8a90" stroke-width="3"/><g id="eyes" opacity="0"><path d="M-30-9 -4 1C-8 13-27 12-30-9Z" fill="#c4121f"/><path d="M30-9 4 1C8 13 27 12 30-9Z" fill="#c4121f"/></g></g>
+</svg>
+<div id="fog"></div><div id="door"></div></div>
+<div class="panel">
+<div class="lcd"><div id="time" role="timer">1:00</div><div id="say" aria-live="polite">Ready. It has been waiting.</div></div>
+<div class="keys" id="keys"></div>
+<div class="two"><button id="stop">Stop / clear</button><button id="start">Start</button></div>
+</div></div></div></section>
+
+<style>
+#mix{background:var(--deep)}h2{font-size:34px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:6px}
+.row button{background:#5e1219;text-align:left;padding:0 12px}.row button[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 2px #5e1219;text-decoration:line-through;opacity:.75}
+.lane{height:44px;background:#1a0305;border-radius:6px;position:relative;overflow:hidden}
+.lane i{position:absolute;inset:0 0 0 auto;background:#a51e29;font-style:normal;padding:11px 12px;font-size:14px;line-height:1.5;white-space:nowrap}
+.lane b{position:absolute;top:0;bottom:0;width:3px;background:var(--hot);left:0}
+.row.off i{background:#3a0d12}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px;align-items:center}.ctl label{display:flex;gap:10px;align-items:center;min-height:44px}
+input{accent-color:var(--hot)}#vol{width:170px}input[type=checkbox]{width:22px;height:22px}
+</style>
+<section id="mix" class="band"><div class="in"><h2>The score arrives in layers</h2><div id="rows"></div>
+<div class="ctl"><label for="vol">Volume <input id="vol" type="range" min="0" max="100" value="70"></label><label for="nobeep"><input id="nobeep" type="checkbox"> Beep removal, enterprise plan</label></div></div></section>
+
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+#list button{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px;background:#6d1219;text-align:left}
+#list button:hover{background:#84202a}#list button[aria-pressed=true]{background:var(--shell);color:var(--dark)}
+#list span:last-child{flex:none;font:800 26px/1 "Big Shoulders Display",Impact,sans-serif}
+footer{margin-top:22px;max-width:68ch}
+</style>
+<section class="band"><div class="in"><h2>Pick a reel</h2><div id="list"></div>
+<footer>A parody. Every note is original and made live in your browser. The whole score is tuned to 120 Hz, the hum of a microwave on US power, which lands halfway between B-flat and B. No burritos were haunted.</footer></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const reels=[
+{n:'Main title (door ajar)',s:30,bpm:108,b:[0,0,12,0,0,12,0,10]},
+{n:'Big trouble in little Chinet',s:45,bpm:132,b:[0,12,0,12,3,12,0,10]},
+{n:'They reheat',s:60,bpm:112,b:[0,0,0,12,0,0,1,0]},
+{n:'Assault on popcorn 13',s:150,bpm:122,b:[0,null,0,0,10,null,12,0]},
+{n:'The thing in the back of the fridge',s:180,bpm:80,b:[0,null,0,null,0,null,0,1]},
+{n:'Escape from defrost',s:240,bpm:96,b:[0,0,7,0,12,7,0,3]}];
+const layers=[['hum','Hum',0,'Always there'],['bass','Bass pulse',0,'Opens at the end'],['heart','Heartbeat',.2,'Whose?'],['choir','Cold choir',.35,'Vent the film'],['lead','The theme',.52,'It knows'],['panic','Panic',.76,'Run']];
+const chords=[[0,3],[0,3],[-4,4],[1,4]]; // root, third
+const tune=[[[0,7,8],[8,8,8]],[[0,3,12],[12,2,4]],[[0,3,8],[8,0,8]],[[0,1,12],[12,-1,4]]];
+let mode='ready',left=60,total=60,entry='',reel=2,open=false,mute={},ac,out,wet,run,end=0,tick,nag,ang=.5,shown='';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const hz=s=>60*2**(s/12);
+const fmt=s=>{s=Math.max(0,Math.ceil(s-.001));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const say=t=>{if(t!==shown)$('say').textContent=shown=t};
+
+function audio(){
+  if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    const lim=ac.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=12;
+    out=ac.createGain();out.gain.value=($('vol').value/100)**2;lim.connect(out);out.connect(ac.destination);
+    const n=ac.sampleRate*4,ir=ac.createBuffer(2,n,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+    const cv=ac.createConvolver();cv.buffer=ir;wet=ac.createGain();wet.gain.value=.7;wet.connect(cv);cv.connect(lim);
+    ac.dry=lim;
+  }
+  if(ac.state!=='running')ac.resume();
+}
+function note(type,f,t,len,vol,to,o={}){
+  const a=ac.createOscillator(),g=ac.createGain(),at=o.at||.005,rel=o.rel||.05;
+  a.type=type;a.frequency.setValueAtTime(f,t);if(o.to)a.frequency.exponentialRampToValueAtTime(o.to,t+len);if(o.det)a.detune.value=o.det;
+  if(o.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5;lg.gain.value=o.vib;l.connect(lg);lg.connect(a.detune);l.start(t);l.stop(t+len+rel)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+at);g.gain.setValueAtTime(vol,Math.max(t+at,t+len));g.gain.linearRampToValueAtTime(0,Math.max(t+at,t+len)+rel);
+  a.connect(g);for(const d of [].concat(to))g.connect(d);a.start(t);a.stop(Math.max(t+at,t+len)+rel+.02);
+}
+const blip=()=>{audio();if(!$('nobeep').checked)note('square',1920,ac.currentTime,.05,.06,ac.dry)};
+
+function begin(){
+  const bus=ac.createGain(),send=ac.createGain(),lp=ac.createBiquadFilter(),g={};
+  bus.connect(ac.dry);bus.connect(send);send.gain.value=.25;send.connect(wet);
+  lp.type='lowpass';lp.frequency.value=220;lp.Q.value=7;
+  for(const [k] of layers){g[k]=ac.createGain();g[k].gain.value=mute[k]?0:1;g[k].connect(bus)}
+  const bassIn=ac.createGain();bassIn.connect(lp);lp.connect(g.bass);
+  const soft=ac.createBiquadFilter();soft.type='lowpass';soft.frequency.value=1100;soft.connect(g.choir);
+  const hums=[[120,.09,'sine'],[240,.035,'triangle'],[60,.05,'sine']].map(([f,v,ty])=>{const o=ac.createOscillator(),q=ac.createGain();o.type=ty;o.frequency.value=f;q.gain.value=v;o.connect(q);q.connect(g.hum);o.start();return o});
+  run={bus,lp,g,bassIn,soft,hums,step:0,next:ac.currentTime+.06};
+}
+function kill(fade){
+  if(!run)return;const r=run,t=ac.currentTime;run=null;
+  r.bus.gain.setValueAtTime(1,t);r.bus.gain.linearRampToValueAtTime(0,t+fade);
+  setTimeout(()=>{r.hums.forEach(o=>o.stop());r.bus.disconnect()},fade*1000+200);
+}
+function play(i,t,p,rem){
+  const R=reels[reel],d=15/R.bpm,s=i%16,bar=Math.floor(i/16)%4,[root,third]=chords[bar],g=run.g;
+  if(s%2===0){const b=R.b[s/2];if(b!==null)for(const det of [-9,9])note('sawtooth',hz(root+b),t,d*1.3,.16,run.bassIn,{det})}
+  if(p>=.2&&(s===0||s===3))note('sine',150,t,.16,s?.3:.45,g.heart,{to:42});
+  if(p>=.35&&s===0)for(const c of [0,third,7,12])for(const det of [-7,8])note('sawtooth',hz(root+c+24),t,d*14,.028,run.soft,{at:d*5,rel:d*4,det});
+  if(p>=.52)for(const [at,n,len] of tune[bar])if(at===s)note('triangle',hz(n+36),t,d*len*.85,.13,[g.lead],{at:.03,rel:.3,vib:12});
+  if(p>=.76){const close=Math.min(1,.35+(p-.76)*2.7);note('square',hz(root+[0,third,7,12,13,12,7,third][s%8]+36),t,d*.4,.045*close,g.panic)}
+  if(rem<=10&&s%4===0)note('square',hz(48+Math.round(10-rem)),t,.05,.05,g.panic);
+}
+function loop(){
+  if(mode!=='run')return;
+  const now=ac.currentTime;left=end-now;
+  if(left<=0)return finish();
+  const look=document.hidden?1.4:.14,d=15/reels[reel].bpm;
+  if(run.next<now)run.next=now+.02;
+  while(run.next<now+look&&run.next<end-.03){const rem=end-run.next;play(run.step++,run.next,1-rem/total,rem);run.next+=d}
+  const span=Math.min(30,total*.6),o=Math.max(0,1-left/span);
+  run.lp.frequency.setTargetAtTime(220*2**(o*4.3),now,.15);
+  const p=1-left/total;
+  say(left<=5?'Do not look at it.':left<=10?'It sees you.':p<.2?'Heating.':p<.35?'Something has a pulse.':p<.52?'The film was not vented.':p<.76?'It is turning to face you.':'Almost warm. Almost.');
+}
+function finish(){
+  clearInterval(tick);left=0;mode='done';kill(.04);const t=ac.currentTime+.08;
+  if($('nobeep').checked)say('Silence. That is somehow worse.');
+  else{say('BEEP. Still cold in the middle.');
+    for(const [f,v] of [[960,.2],[480,.14],[240,.12]])note('square',f,t,1.3,v,[ac.dry,wet]);
+    note('sawtooth',60,t,1.6,.3,[ac.dry,wet],{rel:.8,to:30})}
+  clearTimeout(nag);nag=setTimeout(()=>{if(mode!=='done')return;say('It was never dead.');if(!$('nobeep').checked)for(let i=0;i<3;i++)note('square',1920,ac.currentTime+.05+i*.45,.18,.12,[ac.dry,wet])},60000);
+}
+function start(){
+  audio();
+  if(open)return say('Close the door first.');
+  if(mode==='run')return add(30);
+  clearTimeout(nag);
+  if(mode!=='pause'){if(left<=0)left=30;total=left}
+  entry='';mode='run';end=ac.currentTime+left;begin();clearInterval(tick);tick=setInterval(loop,25);loop();
+}
+function halt(why){left=Math.max(0,end-ac.currentTime);clearInterval(tick);kill(.12);mode='pause';say(why)}
+function stop(){
+  clearTimeout(nag);
+  if(mode==='run')return halt('Paused. It is still in there.');
+  mode='ready';left=total=0;entry='';say('Cleared. Enter a time.');
+}
+function add(n){
+  const cap=5999;
+  if(mode==='run'){const a=Math.min(n,cap-left);end+=a;total+=a;return}
+  if(mode==='pause'){total+=n;left+=n;return}
+  clearTimeout(nag);mode='ready';entry='';left=total=Math.min(cap,left+n);say('Ready.');
+}
+function digit(k){
+  if(mode==='run'||mode==='pause')return;
+  clearTimeout(nag);mode='ready';entry=(entry+k).slice(-4).replace(/^0+/,'');
+  const v=+entry||0;left=total=Math.min(5999,Math.floor(v/100)*60+v%100);say('Press Start when you are brave enough.');
+}
+function door(){
+  if(mode==='run')halt('');
+  open=!open;$('door-b').textContent=open?'Close door':'Open door';$('oven').classList.toggle('open',open);
+  say(open?'Door ajar. It can get out.':mode==='pause'?'Door closed. Press Start to resume.':'Door closed. Ready.');
+}
+function pick(i){
+  if(mode==='run')kill(.12);clearInterval(tick);clearTimeout(nag);
+  reel=i;mode='ready';entry='';left=total=reels[i].s;say('Loaded: '+reels[i].n+'.');marks();
+}
+$('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')+'<button id="door-b">Open door</button><button data-k="0">0</button><button id="plus">+30 sec</button>';
+$('rows').innerHTML=layers.map(([k,n,at,w])=>`<div class="row" data-r="${k}"><button data-l="${k}" aria-pressed="true">${n}</button><div class="lane"><i style="width:${100-at*100}%">${at<.7?w:''}</i><b></b></div></div>`).join('');
+$('list').innerHTML=reels.map((r,i)=>`<button data-i="${i}"><span>${r.n}</span><span>${fmt(r.s)}</span></button>`).join('');
+const heads=[...document.querySelectorAll('.lane b')];
+function marks(){
+  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===reel));
+  document.querySelectorAll('[data-l]').forEach(b=>{const m=!!mute[b.dataset.l];b.setAttribute('aria-pressed',!m);b.closest('.row').classList.toggle('off',m)});
+}
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;blip();b.dataset.k?digit(b.dataset.k):b.id==='plus'?add(30):door()};
+$('start').onclick=()=>{blip();start()};$('stop').onclick=()=>{blip();stop()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);blip();if(!open)start();else say('Loaded. Close the door first.');$('top').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.l;mute[k]=!mute[k];if(run)run.g[k].gain.setTargetAtTime(mute[k]?0:1,ac.currentTime,.03);marks()};
+$('vol').oninput=e=>{if(out)out.gain.setTargetAtTime((e.target.value/100)**2,ac.currentTime,.03)};
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.id==='vol')return;
+  if(/^\d$/.test(e.key)){blip();digit(e.key)}
+  else if(e.key==='Enter'&&!e.target.closest?.('button,input')){blip();start()}
+  else if(e.key==='Escape'){blip();stop()}
+});
+let last=0;
+function draw(ts){
+  const dt=Math.min(.1,(ts-last)/1000);last=ts;
+  const on=mode==='run',near=on&&left<=10?1-left/10:mode==='done'?1:0;
+  $('time').textContent=fmt(on?end-ac.currentTime:left);
+  $('oven').classList.toggle('lit',on||open);
+  if(on&&!calm.matches)ang+=dt*.9;
+  const c=Math.cos(ang),w=92+130*Math.abs(c),x=280-w/2,fw=w*(.46+.1*Math.sin(ang)),fx=c>0?x+w-fw+6:x-6,cx=fx+fw/2;
+  $('body').setAttribute('x',x);$('body').setAttribute('width',w);$('shade').setAttribute('rx',w*.56);
+  $('foil').setAttribute('x',fx);$('foil').setAttribute('width',fw);
+  $('crease').setAttribute('d',`M${cx-fw*.2} 205 ${cx} 232 ${cx-fw*.1} 272M${cx+fw*.22} 210 ${cx+fw*.1} 246`);
+  $('eyes').setAttribute('transform',`translate(${c>0?x+(w-fw)/2+6:x+fw+(w-fw)/2-6} 232) scale(${Math.min(1,(w-fw)/76)})`);
+  $('eyes').setAttribute('opacity',near);
+  $('fog').style.opacity=on?Math.max(0,1-left/Math.min(30,total*.6))*.9:mode==='done'?.9:0;
+  const p=total?Math.min(1,1-Math.max(0,on?end-ac.currentTime:left)/total):0;
+  for(const h of heads)h.style.left=`calc(${p*100}% - ${p*3}px)`;
+  requestAnimationFrame(draw);
+}
+const boot=d=>{
+  if(d&&d.v){reel=d.reel;left=d.left;total=d.total;mute=d.mute;$('vol').value=d.vol;$('nobeep').checked=d.nb;if(left<total&&left>0)mode='pause'}
+  marks();requestAnimationFrame(draw)};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:1,reel,left:Math.max(0,left),total,mute,vol:$('vol').value,nb:$('nobeep').checked}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
