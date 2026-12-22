@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Venus pentagram</title>
-<meta name="claude:search" content="Interactive 3D astronomy page showing the five-petalled path Venus traces around Earth every eight years, also called the Venus rose or Venus pentagram. Drag to turn it, press play to draw it, change the years, planet, star and height stretch, or switch to a Sun-centered string-art view. Deep wine background with coral, cream and gold orbit lines.">
+<meta name="claude:search" content="Interactive 3D astronomy page showing the five-petalled path Venus traces around Earth every eight years, also called the Venus rose or Venus pentagram. Drag to turn it, press play to draw it, read what each control does and the history from Babylon to Kepler, change the years, planet, star and height stretch, or switch to a Sun-centered string-art view. Deep wine background with coral, cream and gold orbit lines.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -12,12 +12,14 @@ h1,h2{font-family:Syne,system-ui,sans-serif;font-weight:700;line-height:1.08;mar
 h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}
 p{margin:0 0 14px;max-width:66ch}a{color:var(--ink);text-underline-offset:3px}
 header{padding:24px max(4vw,16px) 12px}header p{margin:10px 0 0;color:var(--soft)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-block:1px solid var(--line)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto 1fr;border-block:1px solid var(--line)}
 #stage{position:relative;background:var(--deep);height:clamp(400px,70vh,760px)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
 #views{position:absolute;right:10px;top:10px;display:flex;gap:6px}
 #hint{position:absolute;left:14px;bottom:10px;margin:0;font-size:14px;color:var(--soft);pointer-events:none}
-#panel{padding:16px 20px;display:grid;gap:12px;align-content:start}
+#panel{padding:16px 20px;display:grid;gap:14px;align-content:start;border-left:1px solid var(--line)}
+small{display:block;grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--soft)}
+#cap{padding:16px max(4vw,16px) 20px;border-top:1px solid var(--line)}#cap p{margin:0 0 8px}
 button,select,input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
 button{cursor:pointer}button:hover{border-color:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 #play{background:var(--hot);color:#240713;border-color:var(--hot);font-weight:600;min-width:92px}
@@ -26,16 +28,17 @@ button{cursor:pointer}button:hover{border-color:var(--soft)}button[aria-pressed=
 label{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:15px;align-items:center}
 label input[type=range]{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--hot)}
 output{font-variant-numeric:tabular-nums;color:var(--soft)}
-#time{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px max(4vw,16px);border-top:1px solid var(--line)}
+#panel{grid-column:2;grid-row:1/4}#time{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px max(4vw,16px);border-top:1px solid var(--line)}
 #time input{width:100%;height:44px;margin:0;accent-color:var(--hot)}#date{font-size:18px;min-width:7.2em;text-align:right;color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:22px max(4vw,16px);background:var(--ink);color:var(--deep)}
 .facts dt{font-size:15px}.facts dd{margin:0;font:700 clamp(22px,2.6vw,32px)/1.2 Syne,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hist{background:var(--deep);border-block:1px solid var(--line);padding:clamp(32px,5vw,60px) max(4vw,16px)}.hist ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,56px)}.hist b{display:block;font:700 22px/1.2 Syne,system-ui,sans-serif;color:var(--hot);margin-bottom:6px}.hist p{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);padding:clamp(32px,5vw,60px) max(4vw,16px)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);font-weight:400}
 th{color:var(--soft);font-size:14px}td:nth-child(n+2),th:nth-child(n+2){text-align:right}td button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;text-align:left}
 footer{padding:22px max(4vw,16px) 36px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer p{max-width:90ch;margin-bottom:6px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:min(105vw,62vh);min-height:350px}#time{order:-1}#stage{order:-2}#panel{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){#panel{grid-template-columns:minmax(0,1fr)}#time{grid-template-columns:auto 1fr}#time input{grid-column:1/-1;grid-row:2}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}#stage{height:min(105vw,62vh);min-height:350px}#stage{order:-3}#time{order:-2}#cap{order:-1}#panel{grid-column:1;grid-row:auto;border:0;border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:18px 24px}.hist ol{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hist ol{grid-template-columns:minmax(0,1fr)}#panel{grid-template-columns:minmax(0,1fr)}#time{grid-template-columns:auto 1fr}#time input{grid-column:1/-1;grid-row:2}}
 </style></head><body>
 <header><h1>Venus draws a <span style="white-space:nowrap">five-petalled</span> flower around Earth</h1>
 <p>It takes eight years. In that time Venus circles the Sun 13 times and passes us five times, almost exactly.</p></header>
@@ -46,15 +49,16 @@ footer{padding:22px max(4vw,16px) 36px;border-top:1px solid var(--line);font-siz
 <div id="panel">
 <div class="seg wide" id="mode"><button data-v="geo">From Earth</button><button data-v="sun">Around the Sun</button></div>
 <div class="seg wide" id="planet"><button data-v="venus">Venus</button><button data-v="mars">Mars</button><button data-v="mercury">Mercury</button></div>
-<label class="wide" id="starL">Star joining the points<select id="star"><option value="far">farthest from us</option><option value="near">nearest to us</option><option value="off">no star</option></select></label>
-<label id="chordL">Line between planets every<output id="chordO"></output><input type="range" id="chord" min="1" max="30"></label>
-<label>Years<output id="yearsO"></output><input type="range" id="years" min="1" max="40"></label>
-<label>Height stretch<output id="zO"></output><input type="range" id="z" min="1" max="12"></label>
-<label>Tilt<output id="tiltO"></output><input type="range" id="tilt" min="0" max="90"></label>
-<label>Speed<output id="speedO"></output><input type="range" id="speed" min="20" max="1000" step="20"></label>
-<label>Start date<input type="date" id="start" min="1800-01-01" max="2049-12-31"></label>
+<label class="wide" id="starL">Star joining the points<select id="star"><option value="far">farthest from us</option><option value="near">nearest to us</option><option value="off">no star</option></select><small>White lines join the planet’s spot each time it lines up with the Sun, on the far side or the near side.</small></label>
+<label id="chordL">Line between planets every<output id="chordO"></output><input type="range" id="chord" min="1" max="30"><small>Draws a straight line from Earth to the planet at this interval. Fewer days means a denser web.</small></label>
+<label>Years<output id="yearsO"></output><input type="range" id="years" min="1" max="40"><small>How much time is drawn. Venus closes its flower in 8, Mars nearly closes in 15 and Mercury in 7.</small></label>
+<label>Height stretch<output id="zO"></output><input type="range" id="z" min="1" max="12"><small>The orbits are almost flat, so this exaggerates the up and down. ×1 is true scale. It shows only when tilted.</small></label>
+<label>Tilt<output id="tiltO"></output><input type="range" id="tilt" min="0" max="90"><small>0° looks straight down on the orbits. 90° looks at them edge on.</small></label>
+<label>Speed<output id="speedO"></output><input type="range" id="speed" min="20" max="1000" step="20"><small>How fast Play runs. At 240, a year goes by in about a second and a half.</small></label>
+<label>Start date<input type="date" id="start" min="1800-01-01" max="2049-12-31"><small>The first day drawn. Try your birthday: the flower is nearly the same shape, starting at a different place.</small></label>
 </div>
 <div id="time"><button id="play">Play</button><input type="range" id="t" min="0" max="1000" step="any" aria-label="Date along the path"><output id="date"></output></div>
+<div id="cap"><p id="cap1"></p><p id="cap2"></p></div>
 </main>
 <dl class="facts"><div><dt>Earth years</dt><dd id="fE"></dd></div><div><dt id="fPl"></dt><dd id="fP"></dd></div><div><dt>Distance from Earth</dt><dd id="fD"></dd></div><div><dt>In the sky</dt><dd id="fS"></dd></div></dl>
 <div class="two">
@@ -64,6 +68,12 @@ footer{padding:22px max(4vw,16px) 36px;border-top:1px solid var(--line);font-siz
 <p>The match is about two days short, so each new star is turned a little over 2° from the one before. Set Years to 40 to see the lines spread. Mars and Mercury make loops too, but neither closes this neatly in eight years.</p></section>
 <section><h2 id="evH"></h2><div id="ev"></div></section>
 </div>
+<section class="hist"><h2>People have tracked Venus for over 3,600 years</h2><ol><li><b>About 1640 BC</b><p>Babylonian sky watchers wrote down when Venus appeared and disappeared, over 21 years. A copy made about a thousand years later is in the <a href="https://www.britishmuseum.org/collection/object/W_K-160">British Museum</a>.</p></li>
+<li><b>Late 600s BC</b><p>Babylonian astronomers began forecasting planets by looking up old records. For Venus they looked back <a href="https://etheses.durham.ac.uk/id/eprint/101/1/A_Study_of_Babylonian_Goal-Year_Astronomy.pdf">eight years</a>, the same cycle that draws this flower.</p></li>
+<li><b>The Maya</b><p>The <a href="https://en.wikipedia.org/wiki/Dresden_Codex">Dresden Codex</a> gives Venus five pages, one for each 584-day lap. Five laps make 2,920 days, exactly eight 365-day years.</p></li>
+<li><b>1609</b><p>Johannes Kepler drew the looping path of Mars around a still Earth, now called his <a href="https://www.journals.uchicago.edu/doi/10.1086/706936">pretzel diagram</a>. It covered 1580 to 1596. Choose Mars and 16 years to see the same kind of drawing.</p></li>
+<li><b>1610</b><p>Galileo’s telescope showed Venus going through phases like the Moon. That was strong <a href="https://science.nasa.gov/resource/galileos-phases-of-venus-and-other-planets/">evidence that Venus circles the Sun</a>, not Earth.</p></li>
+<li><b>2004 and 2012</b><p>Venus crossed the face of the Sun twice, <a href="https://www.planetary.org/articles/some-details-about-transits-of-venus">eight years apart</a>, because of this same cycle. The next pair comes in December 2117 and December 2125.</p></li></ol></section>
 <footer><p>Positions are calculated in your browser from NASA JPL's <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">approximate planetary orbits</a>. JPL rates them for 1800 to 2050; checked against its precise positions, they stay close through 2089. Dates are UTC. Sizes of the dots are not to scale, and height is stretched by the amount shown.</p>
 <p>Inspired by Anton Antonov's Venus pentagram notebook and <a href="https://raku-advent.blog/2026/12/20/day-20-the-venus-pentagram-pattern/">Raku Advent article</a>. This page is separate, original code.</p></footer>
 <script>
@@ -88,6 +98,7 @@ function events(p,a,b,far){const f=t=>wrap(lon(pos(p,t))-lon(pos('earth',t))+(fa
 const $=i=>document.getElementById(i),cv=$('cv'),cx=cv.getContext('2d'),DAY=864e5;
 const P={venus:{n:'Venus',per:224.701,y:8,c:'#fff0c9'},mars:{n:'Mars',per:686.98,y:15,c:'#ff8d5c'},mercury:{n:'Mercury',per:87.969,y:7,c:'#d9d2d6'}};
 const PET=['#ff7463','#ffd58a','#f7a8c4','#fff3df','#e0578b'];
+const LAP={venus:'Venus laps Earth every 584 days. Five laps take almost exactly eight years, which is why the pattern closes.',mars:'Earth laps Mars about every 26 months. Seven laps take almost 15 years, so 15 years gives seven loops that nearly close.',mercury:'Mercury laps Earth every 116 days, about three times a year. Twenty-two laps take almost seven years.'};
 const jd=s=>Date.parse(s+'T00:00Z')/DAY+2440587.5,dt=j=>new Date((j-2440587.5)*DAY).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'short',day:'numeric'});
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 let S={mode:'geo',planet:'venus',star:'far',chord:5,years:8,z:3,tilt:52,yaw:-20,zoom:1,speed:240,start:today<'2049'?today:'2026-12-22',t:1},D,on=0,last=0,W=0,H=0,queued=0;
@@ -105,6 +116,7 @@ function ui(){
  for(const k of['star','chord','years','z','tilt','speed','start'])$(k).value=S[k];
  $('chordO').textContent=S.chord+(S.chord==1?' day':' days');$('yearsO').textContent=S.years;$('zO').textContent='×'+S.z;$('tiltO').textContent=Math.round(S.tilt)+'°';$('speedO').textContent=S.speed+' days a second';
  $('starL').hidden=S.mode!='geo';$('starL').style.display=S.mode=='geo'?'':'none';$('chordL').style.display=S.mode=='sun'?'':'none';
+ $('cap1').textContent=S.mode=='geo'?`From Earth: Earth is held still at the center, so the Sun appears to circle us once a year on the thin ring. ${P[S.planet].n} circles the Sun while the Sun moves, and that makes the loops. Each small loop near Earth is one close pass, and the color changes with each lap.`:`Around the Sun: the real layout, with both planets circling the Sun. Each straight line joins Earth and ${P[S.planet].n} on one day. Nobody drew the curves inside; they appear where the lines crowd together.`;$('cap2').textContent=LAP[S.planet];
  $('play').textContent=on?'Pause':'Play';
  $('t').value=S.t*1000;
  const j=D.a+S.t*D.n,e=pos('earth',j),g=sub(pos(S.planet,j),e),s=sub([0,0,0],e),nm=P[S.planet].n;
